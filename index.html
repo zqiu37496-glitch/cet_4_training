@@ -1,0 +1,2994 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>英语四级自适应训练舱</title>
+  <style>
+    :root {
+      --paper: #fbfaf6;
+      --panel: #ffffff;
+      --panel-soft: #f4f8f4;
+      --ink: #18211f;
+      --muted: #6b756f;
+      --line: #ddd9cf;
+      --teal: #17665d;
+      --teal-deep: #0e423d;
+      --mint: #c9f3d8;
+      --blue: #405f7d;
+      --rose: #a95e53;
+      --amber: #bd8832;
+      --ok: #24704b;
+      --bad: #b4453d;
+      --shadow: 0 10px 24px rgba(27, 33, 31, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .topbar {
+      min-height: 96px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 28px;
+    }
+
+    .brand {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-art {
+      width: 72px;
+      height: 54px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #eef4ee;
+      position: relative;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+
+    .brand-art::before {
+      content: "";
+      width: 34px;
+      height: 30px;
+      border: 4px solid var(--teal);
+      border-bottom-color: transparent;
+      border-radius: 30px 30px 12px 12px;
+      position: absolute;
+      left: 8px;
+      top: 10px;
+    }
+
+    .brand-art::after {
+      content: "";
+      width: 18px;
+      height: 26px;
+      background: var(--amber);
+      border-radius: 4px;
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      box-shadow: -8px 5px 0 #d8c9a2;
+    }
+
+    #miniWave {
+      position: absolute;
+      inset: 8px 8px 7px 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 15px);
+    }
+
+    .eyebrow {
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin-top: 7px;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 780px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .countdown {
+      min-width: 150px;
+      border-left: 1px solid var(--line);
+      padding-left: 18px;
+    }
+
+    .countdown small {
+      display: block;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .countdown strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.1;
+      margin-top: 3px;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      border-radius: 6px;
+      min-height: 38px;
+      padding: 8px 12px;
+      font-weight: 800;
+      box-shadow: none;
+    }
+
+    .btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .btn.primary {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .btn.primary:hover {
+      background: var(--teal-deep);
+      color: #fff;
+    }
+
+    .btn.ghost {
+      background: #f8f7f1;
+    }
+
+    .btn.icon {
+      min-width: 38px;
+      padding: 8px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .layout {
+      height: calc(100vh - 96px);
+      display: grid;
+      grid-template-columns: 232px minmax(480px, 1fr) 318px;
+      gap: 12px;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .rail,
+    .main,
+    .insight {
+      min-height: 0;
+      overflow: auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .rail,
+    .insight {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-label {
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .rail-block,
+    .side-block {
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .current-loop {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .skill-card {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+      color: inherit;
+      display: block;
+    }
+
+    .skill-card.active {
+      background: var(--panel-soft);
+      border-color: #b7cfc7;
+    }
+
+    button.skill-card:hover {
+      border-color: var(--teal);
+      color: inherit;
+    }
+
+    .skill-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .mini {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .meter {
+      height: 7px;
+      border-radius: 99px;
+      background: #ece8dd;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .meter > span {
+      height: 100%;
+      display: block;
+      width: 0;
+      background: var(--teal);
+      border-radius: inherit;
+      transition: width 220ms ease;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-item {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      align-items: start;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .step-item.active {
+      border-color: var(--teal);
+      background: #edf7f3;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .step-title {
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .main {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 20px 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+    }
+
+    .main-title {
+      font-size: 24px;
+      line-height: 1.25;
+      margin-top: 4px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 8px 11px;
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .speed-group button {
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-radius: 0;
+      background: #fff;
+      min-height: 36px;
+      min-width: 52px;
+      font-weight: 900;
+    }
+
+    .speed-group button:last-child {
+      border-right: 0;
+    }
+
+    .speed-group button.active {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .workbench {
+      padding: 18px 20px 92px;
+    }
+
+    .prompt-board {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.9fr) minmax(260px, 1fr);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .prompt-left {
+      background: var(--mint);
+      padding: 20px;
+      min-height: 176px;
+    }
+
+    .prompt-left h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .prompt-left p {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-style: italic;
+      line-height: 1.65;
+    }
+
+    .prompt-right {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .recording-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .question-lines {
+      margin: 0;
+      padding-left: 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 900;
+      line-height: 1.8;
+    }
+
+    .audio-panel {
+      border: 1px solid var(--line);
+      border-top: 0;
+      padding: 14px 16px;
+      background: #fff;
+    }
+
+    .audio-note {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .progress-row {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) 48px;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: #3a4742;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal);
+    }
+
+    .micro-line {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .answer-card {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .answer-card-head {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-weight: 900;
+    }
+
+    .question-tabs {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .qtab {
+      min-width: 38px;
+      height: 34px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 5px;
+      font-weight: 900;
+    }
+
+    .qtab.answered {
+      border-color: var(--teal);
+      background: #eff8f5;
+      color: var(--teal);
+    }
+
+    .qtab.correct {
+      background: #e9f6ed;
+      border-color: #9fc7a9;
+      color: var(--ok);
+    }
+
+    .qtab.wrong {
+      background: #fff0ed;
+      border-color: #e3a89f;
+      color: var(--bad);
+    }
+
+    .questions {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .question-block {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .question-block:target {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(23, 102, 93, 0.11);
+    }
+
+    .question-title {
+      padding: 14px 16px;
+      font-weight: 900;
+      font-size: 17px;
+      line-height: 1.4;
+      border-bottom: 1px solid var(--line);
+      background: #fcfbf7;
+    }
+
+    .options {
+      display: grid;
+      gap: 0;
+    }
+
+    .option {
+      min-height: 52px;
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #eeeae0;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+
+    .option:last-child {
+      border-bottom: 0;
+    }
+
+    .option:hover {
+      background: #f8fbf8;
+    }
+
+    .option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .choice-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: #52716e;
+      font-weight: 900;
+    }
+
+    .option.selected {
+      background: #edf7f3;
+    }
+
+    .option.selected .choice-letter {
+      background: var(--teal);
+    }
+
+    .option.correct {
+      background: #ecf8ef;
+    }
+
+    .option.correct .choice-letter {
+      background: var(--ok);
+    }
+
+    .option.wrong {
+      background: #fff1ef;
+    }
+
+    .option.wrong .choice-letter {
+      background: var(--bad);
+    }
+
+    .explain {
+      display: none;
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--line);
+      background: #fbfbf7;
+      line-height: 1.7;
+    }
+
+    .question-block.show-explain .explain {
+      display: block;
+    }
+
+    .explain strong {
+      color: var(--teal);
+    }
+
+    .transcript-panel {
+      display: none;
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .transcript-panel.visible {
+      display: block;
+    }
+
+    .transcript-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 900;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .transcript-body {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 16px;
+    }
+
+    .sentences {
+      line-height: 1.75;
+    }
+
+    .sentences p + p {
+      margin-top: 10px;
+    }
+
+    .vocab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vocab-tag {
+      display: inline-flex;
+      width: fit-content;
+      max-width: 100%;
+      border: 1px solid #cfd9d4;
+      border-radius: 99px;
+      padding: 6px 9px;
+      background: #f3f9f6;
+      color: #244f49;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .module-panel {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .module-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fcfbf7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-weight: 900;
+    }
+
+    .module-body {
+      padding: 16px;
+      line-height: 1.75;
+    }
+
+    .reading-passage {
+      display: grid;
+      gap: 12px;
+      line-height: 1.8;
+    }
+
+    .reading-passage p {
+      margin: 0;
+    }
+
+    .blank {
+      display: inline-flex;
+      min-width: 54px;
+      justify-content: center;
+      border-bottom: 2px solid var(--teal);
+      color: var(--teal);
+      font-weight: 900;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .word-chip {
+      border: 1px solid #cfd9d4;
+      border-radius: 6px;
+      padding: 7px 9px;
+      background: #f7faf7;
+      font-weight: 800;
+      color: #244f49;
+    }
+
+    .draft-area {
+      width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      line-height: 1.7;
+      background: #fffefb;
+      color: var(--ink);
+    }
+
+    .draft-area:focus {
+      outline: 3px solid rgba(23, 102, 93, 0.16);
+      border-color: var(--teal);
+    }
+
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .rubric-item {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px;
+      background: #fbfbf7;
+      line-height: 1.55;
+    }
+
+    .reference-answer {
+      display: none;
+      margin-top: 14px;
+      border-left: 4px solid var(--teal);
+      background: #f3faf6;
+      padding: 12px 14px;
+      line-height: 1.75;
+    }
+
+    .reference-answer.visible {
+      display: block;
+    }
+
+    .sync-code {
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fffefb;
+      font-family: Consolas, "SFMono-Regular", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .sticky-submit {
+      position: sticky;
+      bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      z-index: 4;
+    }
+
+    .score-text {
+      font-weight: 900;
+      color: var(--teal);
+    }
+
+    .side-block h3 {
+      font-size: 18px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .side-block p,
+    .side-block li {
+      color: #4f5b55;
+      line-height: 1.65;
+    }
+
+    .side-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .focus-box {
+      border-left: 4px solid var(--teal);
+      padding: 8px 10px;
+      background: #f4faf6;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .diagnosis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1.1;
+      color: var(--teal);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: #18211f;
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 7px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 20;
+      max-width: min(560px, calc(100vw - 32px));
+      line-height: 1.5;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .small-caps {
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 1180px) {
+      .layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+      }
+
+      .insight {
+        display: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .topbar {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+
+      .top-actions {
+        justify-content: flex-start;
+      }
+
+      .layout {
+        height: auto;
+        min-height: calc(100vh - 96px);
+        overflow: visible;
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+
+      .rail,
+      .main,
+      .insight {
+        overflow: visible;
+      }
+
+      .insight {
+        display: flex;
+      }
+
+      .prompt-board,
+      .transcript-body {
+        grid-template-columns: 1fr;
+      }
+
+      .main-header {
+        position: static;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .main-title {
+        font-size: 21px;
+      }
+
+      .progress-row {
+        grid-template-columns: 40px minmax(0, 1fr) 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-art" aria-hidden="true">
+        <canvas id="miniWave" width="144" height="108"></canvas>
+      </div>
+      <div>
+        <div class="eyebrow">CET-4 Step Practice</div>
+        <h1>英语四级自适应训练舱</h1>
+        <p class="subtitle">按四级结构改编：写作、听力、阅读、翻译四大模块。本页材料为原创训练稿，适合逐轮练习、提交、复盘和多设备迁移。</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="countdown">
+        <small id="examDateLabel">距 2026.06.13</small>
+        <strong id="countdownDays">-- 天</strong>
+        <small>整卷轮训 + 弱项强化</small>
+      </div>
+      <button class="btn ghost" type="button" data-action="reset-round" title="清空本轮答题记录">↺ 重开本轮</button>
+      <button class="btn" type="button" data-action="select-skill" data-skill="cloud" title="导出进度并查看云端部署方案">☁ 多设备</button>
+      <button class="btn primary" type="button" data-action="weak-mode" title="跳到当前最需要复盘的题组">▶ 进入弱项强化</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="rail" aria-label="训练导航">
+      <div class="rail-block">
+        <div class="section-label">Current Loop</div>
+        <div class="current-loop" id="currentLoop">四级听力整卷轮训</div>
+        <p class="mini" id="loopSub">25 题 · 6 组 · 听后答题</p>
+      </div>
+      <div class="rail-block">
+        <div class="section-label">Skill Progress</div>
+        <div id="skillProgress"></div>
+      </div>
+      <div class="rail-block">
+        <div class="section-label">Steps</div>
+        <div class="steps" id="stepList"></div>
+      </div>
+    </aside>
+
+    <main class="main" aria-label="听力训练主区域">
+      <div class="main-header">
+        <div class="title-row">
+          <div>
+            <div class="small-caps" id="sectionKind">听力</div>
+            <h2 class="main-title" id="mainTitle"></h2>
+          </div>
+          <span class="pill" id="groupCount">本组 0 题</span>
+        </div>
+        <div class="toolbar">
+          <button class="btn primary" type="button" data-action="play" title="播放或继续朗读">▶ 播放/继续</button>
+          <button class="btn" type="button" data-action="pause" title="暂停朗读">Ⅱ 暂停</button>
+          <button class="btn" type="button" data-action="play-from-progress" title="从进度条所在位置重新朗读">↦ 从进度条播放</button>
+          <div class="speed-group" role="group" aria-label="播放语速">
+            <button type="button" data-action="speed" data-speed="0.9">0.9x</button>
+            <button type="button" data-action="speed" data-speed="1">1.0x</button>
+            <button type="button" data-action="speed" data-speed="1.15">1.15x</button>
+          </div>
+          <button class="btn" type="button" data-action="toggle-transcript" title="显示或隐藏逐句原文和生词">☰ 逐句词汇</button>
+        </div>
+      </div>
+
+      <div class="workbench">
+        <section class="prompt-board" aria-label="听力说明">
+          <div class="prompt-left">
+            <h3 id="promptSection">Section A</h3>
+            <p id="promptText"></p>
+          </div>
+          <div class="prompt-right">
+            <div class="recording-heading" id="recordingHeading"></div>
+            <ol class="question-lines" id="questionLines"></ol>
+          </div>
+        </section>
+
+        <section class="audio-panel" aria-label="模拟音频控制">
+          <div class="audio-note">
+            <span id="audioSource">模拟 MP3 音频：浏览器语音合成朗读改编材料。</span>
+            <span id="audioMode">建议先完整听，再拖动进度条精听。</span>
+          </div>
+          <div class="progress-row">
+            <span id="currentTime">0:00</span>
+            <input id="audioProgress" type="range" min="0" max="1000" value="0" aria-label="音频进度">
+            <span id="totalTime">0:00</span>
+          </div>
+          <div class="micro-line">
+            <span id="playStatus">未播放</span>
+            <span>这不是官方音频，内容为真题题型风格改编。</span>
+          </div>
+        </section>
+
+        <section class="transcript-panel" id="transcriptPanel" aria-label="逐句原文和词汇">
+          <div class="transcript-head">
+            <span>逐句原文与高频表达</span>
+            <span class="muted">听后复盘使用</span>
+          </div>
+          <div class="transcript-body">
+            <div class="sentences" id="transcriptBody"></div>
+            <div class="vocab-list" id="vocabList"></div>
+          </div>
+        </section>
+
+        <section class="answer-card" aria-label="答题卡">
+          <div class="answer-card-head">
+            <span>答题卡</span>
+            <div class="question-tabs" id="answerTabs"></div>
+            <span class="mini" id="answeredCount">已选 0/0</span>
+          </div>
+        </section>
+
+        <section class="questions" id="questions"></section>
+      </div>
+
+      <div class="sticky-submit">
+        <div>
+          <span class="score-text" id="scoreText">本组待提交</span>
+          <span class="mini" id="submitHint">先听音频，再完成选项。</span>
+        </div>
+        <div class="top-actions">
+          <button class="btn" type="button" data-action="restart-group" title="清空当前题组答案">↺ 重开本组</button>
+          <button class="btn" type="button" data-action="toggle-analysis" title="显示当前题组解析">☑ 查看本组解析</button>
+          <button class="btn primary" type="button" data-action="submit-group" title="提交当前题组">✓ 提交本组</button>
+        </div>
+      </div>
+    </main>
+
+    <aside class="insight" aria-label="解析与复盘">
+      <div class="side-block">
+        <div class="section-label">Live Explain</div>
+        <h3>解析与复盘</h3>
+        <p id="liveExplain">提交后这里会显示定位句、错因和高频项。</p>
+      </div>
+      <div class="side-block">
+        <div class="section-label">Next Move</div>
+        <h3>下一步</h3>
+        <p id="nextMove"></p>
+      </div>
+      <div class="side-block">
+        <div class="section-label">Source</div>
+        <h3>题源时间</h3>
+        <p id="sourceNote"></p>
+      </div>
+      <div class="side-block">
+        <div class="section-label">High Frequency</div>
+        <h3>本题高频词</h3>
+        <div class="focus-box" id="highFrequency"></div>
+      </div>
+      <div class="side-block">
+        <div class="section-label">Study Tactic</div>
+        <h3>本题学习技巧</h3>
+        <ul class="side-list" id="studyTactic"></ul>
+      </div>
+      <div class="side-block">
+        <div class="section-label">Round Diagnosis</div>
+        <h3>本轮诊断</h3>
+        <div class="diagnosis-grid" id="diagnosis"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "cet4-listening-training-v1";
+    const EXAM_DATE = new Date("2026-06-13T00:00:00+08:00");
+
+    const practiceSets = [
+      {
+        id: "news-1",
+        label: "1",
+        section: "Section A",
+        kind: "短篇新闻",
+        title: "2025年12月改编训练 News Reports Questions 1 to 4",
+        sourceNote: "题型参考 2023-2025 年 CET-4 短篇新闻公开真题结构；文本和题目为原创改编。",
+        prompt: "In this section, listen to two adapted news reports and answer the questions. The progress bar controls the simulated MP3 by seconds.",
+        recordingHeading: "Questions 1 to 4 are based on the recording.",
+        audioIntro: "News reports one and two. Questions one to four are based on the recordings.",
+        transcript: [
+          "News Report One. A coastal university has opened an urban farming program for residents living near its main campus. Volunteers help families turn unused land beside apartment blocks into small vegetable gardens. The university supplies tools, seeds and weekend training. Organizers say the first harvest reduced grocery bills for eighty families. But the more surprising benefit was social. Older residents and students began sharing meals and checking on each other more often. The city now plans to open five more gardens next spring.",
+          "News Report Two. City officials in Linden announced an overnight bus route connecting the suburbs with the downtown hospital and the train station. The route was introduced after night-shift nurses and restaurant workers complained that taxis were too expensive after midnight. The buses will run every forty minutes from eleven at night to five in the morning for six months. If ridership remains steady, the route will become permanent. Officials also promised brighter lighting at seven stops."
+        ],
+        vocab: ["urban farming", "unused land", "grocery bills", "night-shift", "ridership", "become permanent"],
+        tactics: ["先抓新闻首句的动作和对象。", "数字后面常跟结果或条件，听到 six months 和 steady 要马上标记。", "四级新闻题常把细节换成同义表达。"],
+        questions: [
+          {
+            id: "q1",
+            number: 1,
+            prompt: "What did the university program encourage residents to do?",
+            options: {
+              A: "Grow vegetables on unused city land.",
+              B: "Attend online cooking classes.",
+              C: "Move closer to the main campus.",
+              D: "Buy cheaper food from student shops."
+            },
+            answer: "A",
+            clue: "turn unused land beside apartment blocks into small vegetable gardens",
+            explanation: "新闻开头说志愿者帮助居民把公寓旁的闲置土地改成小菜园，所以答案是 A。"
+          },
+          {
+            id: "q2",
+            number: 2,
+            prompt: "What was the surprising benefit of the program?",
+            options: {
+              A: "The university earned more research money.",
+              B: "Residents finished the harvest earlier than expected.",
+              C: "Neighbors built closer social ties.",
+              D: "Local shops sold more gardening tools."
+            },
+            answer: "C",
+            clue: "Older residents and students began sharing meals and checking on each other",
+            explanation: "材料用 social 引出意外收获，后面解释为居民和学生更常一起吃饭、互相关照，属于邻里关系更紧密。"
+          },
+          {
+            id: "q3",
+            number: 3,
+            prompt: "Why did Linden introduce the overnight bus route?",
+            options: {
+              A: "To attract tourists arriving by early trains.",
+              B: "To replace all taxis after midnight.",
+              C: "To serve people who work late at night.",
+              D: "To reduce traffic near the university."
+            },
+            answer: "C",
+            clue: "after night-shift nurses and restaurant workers complained",
+            explanation: "路线开通的原因是夜班护士和餐馆员工反映午夜后打车太贵，核心对象是夜间工作者。"
+          },
+          {
+            id: "q4",
+            number: 4,
+            prompt: "What will make the bus route permanent?",
+            options: {
+              A: "Lower ticket prices during summer.",
+              B: "More buses ordered by the hospital.",
+              C: "New restaurants opened near the stops.",
+              D: "A steady number of passengers during the trial."
+            },
+            answer: "D",
+            clue: "If ridership remains steady, the route will become permanent.",
+            explanation: "if 条件句直接给出判断标准：如果乘客量保持稳定，路线会变成永久线路。"
+          }
+        ]
+      },
+      {
+        id: "news-2",
+        label: "2",
+        section: "Section A",
+        kind: "短篇新闻",
+        title: "2025年12月改编训练 News Report Questions 5 to 7",
+        sourceNote: "题型参考近年 CET-4 第三篇短新闻，常见话题为社区服务、健康和校园生活；文本为原创改编。",
+        prompt: "Listen to one adapted news report and answer questions 5 to 7. Focus on the reason, the change and the result.",
+        recordingHeading: "Questions 5 to 7 are based on the recording.",
+        audioIntro: "News report three. Questions five to seven are based on the recording.",
+        transcript: [
+          "News Report Three. A community clinic in Greenfield has expanded its mental health service by offering evening appointments three days a week. The clinic says demand has grown quickly among college students, young parents and people caring for older relatives. Many of them cannot visit during normal office hours. Patients may choose a video appointment or a short walk-in meeting with a counselor. In the first month, the average waiting time dropped from nineteen days to six. The clinic warned, however, that online appointments are not suitable for emergencies."
+        ],
+        vocab: ["mental health service", "evening appointments", "demand", "walk-in meeting", "waiting time", "emergencies"],
+        tactics: ["短新闻第三篇通常 3 题，先听服务变化，再听原因和结果。", "听到 however 后不要走神，可能出现限制条件。", "waiting time dropped 是明显结果句。"],
+        questions: [
+          {
+            id: "q5",
+            number: 5,
+            prompt: "What change did the clinic make?",
+            options: {
+              A: "It opened evening mental health appointments.",
+              B: "It moved to a larger building downtown.",
+              C: "It stopped offering video appointments.",
+              D: "It asked students to volunteer as counselors."
+            },
+            answer: "A",
+            clue: "offering evening appointments three days a week",
+            explanation: "新闻首句说明诊所把心理健康服务扩展到每周三天晚间预约，A 是同义概括。"
+          },
+          {
+            id: "q6",
+            number: 6,
+            prompt: "Why did many patients need the new schedule?",
+            options: {
+              A: "They lived too far away from the clinic.",
+              B: "They could not visit during normal office hours.",
+              C: "They preferred group meetings with friends.",
+              D: "They needed medical treatment at home."
+            },
+            answer: "B",
+            clue: "Many of them cannot visit during normal office hours.",
+            explanation: "材料直接指出很多人正常办公时间无法前来，因此需要晚间服务。"
+          },
+          {
+            id: "q7",
+            number: 7,
+            prompt: "What happened in the first month?",
+            options: {
+              A: "The clinic closed its walk-in meetings.",
+              B: "The number of counselors doubled.",
+              C: "The average waiting time became much shorter.",
+              D: "The online service was used for emergencies."
+            },
+            answer: "C",
+            clue: "the average waiting time dropped from nineteen days to six",
+            explanation: "十九天降到六天，说明平均等待时间大幅缩短。"
+          }
+        ]
+      },
+      {
+        id: "conversation-1",
+        label: "3",
+        section: "Section B",
+        kind: "长对话",
+        title: "2025年12月改编训练 Long Conversation Questions 8 to 11",
+        sourceNote: "题型参考 CET-4 长对话常见校园服务场景；文本为原创改编。",
+        prompt: "In this section, listen to an adapted long conversation and answer the questions. Pay attention to rules, places and the speaker's next action.",
+        recordingHeading: "Questions 8 to 11 are based on the conversation.",
+        audioIntro: "Long conversation one. Questions eight to eleven are based on the conversation.",
+        transcript: [
+          "Woman: Good morning. I am trying to find a quiet room for my marketing group. We have to record a presentation this week.",
+          "Man: You can reserve one through the library booking system. Study rooms are limited to two hours, but you may renew the booking if no one is waiting.",
+          "Woman: That sounds fair. We also need a screen because our slides include several short videos.",
+          "Man: Then choose a media room, not a regular study room. You will need your student ID to check in. Hot meals are not allowed, but bottled drinks are fine.",
+          "Woman: Great. One more thing. Our project requires a small survey. Does the library offer any help with that?",
+          "Man: Yes. There is a data workshop on Thursday afternoon. It covers how to design survey questions, collect responses and present simple charts.",
+          "Woman: Perfect. I will book the media room first and sign up for the workshop before I leave."
+        ],
+        vocab: ["reserve", "booking system", "renew the booking", "media room", "student ID", "survey responses"],
+        tactics: ["长对话先判断场景：library, booking, media room。", "规则题常出现 limited to, allowed, need。", "结尾的 I will 常对应下一步动作。"],
+        questions: [
+          {
+            id: "q8",
+            number: 8,
+            prompt: "What is the woman trying to do?",
+            options: {
+              A: "Borrow a camera for a film class.",
+              B: "Reserve a quiet room for a group project.",
+              C: "Find a part-time job at the library.",
+              D: "Return books before the deadline."
+            },
+            answer: "B",
+            clue: "trying to find a quiet room for my marketing group",
+            explanation: "开头女士说要为小组找安静房间录展示，核心意图是预约小组房间。"
+          },
+          {
+            id: "q9",
+            number: 9,
+            prompt: "What rule does the man mention about study rooms?",
+            options: {
+              A: "They must be booked one week ahead.",
+              B: "They are closed on Thursday afternoon.",
+              C: "They are limited to two hours at first.",
+              D: "They can only be used by teachers."
+            },
+            answer: "C",
+            clue: "Study rooms are limited to two hours",
+            explanation: "男士明确说 study rooms are limited to two hours，后半句补充无人等待时可续约。"
+          },
+          {
+            id: "q10",
+            number: 10,
+            prompt: "Why does the woman need a media room?",
+            options: {
+              A: "She needs a screen for video slides.",
+              B: "She wants to eat lunch with her group.",
+              C: "She has to repair a computer.",
+              D: "She plans to meet a visiting professor."
+            },
+            answer: "A",
+            clue: "We also need a screen because our slides include several short videos.",
+            explanation: "slides include videos，因此需要带屏幕的 media room。"
+          },
+          {
+            id: "q11",
+            number: 11,
+            prompt: "What does the Thursday workshop cover?",
+            options: {
+              A: "How to write a formal job application.",
+              B: "How to design and present survey data.",
+              C: "How to edit a documentary video.",
+              D: "How to use the library catalog quickly."
+            },
+            answer: "B",
+            clue: "design survey questions, collect responses and present simple charts",
+            explanation: "工作坊内容是问卷设计、收集回应和展示图表，B 是概括。"
+          }
+        ]
+      },
+      {
+        id: "conversation-2",
+        label: "4",
+        section: "Section B",
+        kind: "长对话",
+        title: "2025年12月改编训练 Long Conversation Questions 12 to 15",
+        sourceNote: "题型参考 CET-4 长对话中学习计划、项目申请和师生讨论类话题；文本为原创改编。",
+        prompt: "Listen to an adapted long conversation and answer questions 12 to 15. Notice the project goal, the professor's advice and the next step.",
+        recordingHeading: "Questions 12 to 15 are based on the conversation.",
+        audioIntro: "Long conversation two. Questions twelve to fifteen are based on the conversation.",
+        transcript: [
+          "Man: Professor Lin, may I ask about the community radio internship? I want to apply, but I am not sure what kind of sample they expect.",
+          "Woman: They usually like short audio stories connected with local history. You could interview shop owners near the old railway station or use materials from the town archive.",
+          "Man: I like the archive idea. I found letters written by factory workers in the 1960s. Could I read parts of them in my sample?",
+          "Woman: Yes, but be careful with permission. If you use someone's recorded interview, get a written consent form. For archive letters, check the library's rules before quoting.",
+          "Man: How long should the sample be?",
+          "Woman: Keep it under eight minutes. Most listeners use the mobile app on buses or while walking, so a focused story works better than a long report.",
+          "Man: I will prepare a short script tonight and contact the archive tomorrow."
+        ],
+        vocab: ["community radio", "internship", "archive", "consent form", "quote", "focused story"],
+        tactics: ["申请类对话常考 sample, requirement, next step。", "professor 的 but / be careful 后面通常是建议或风险。", "under eight minutes 是限制条件，注意不要被 long report 干扰。"],
+        questions: [
+          {
+            id: "q12",
+            number: 12,
+            prompt: "What kind of sample does the internship usually prefer?",
+            options: {
+              A: "Short audio stories about local history.",
+              B: "Long reports about international news.",
+              C: "Video interviews with science teachers.",
+              D: "Live music recorded in the classroom."
+            },
+            answer: "A",
+            clue: "short audio stories connected with local history",
+            explanation: "教授说社区电台实习通常喜欢和本地历史有关的短音频故事。"
+          },
+          {
+            id: "q13",
+            number: 13,
+            prompt: "What warning does the professor give?",
+            options: {
+              A: "The old railway station is unsafe at night.",
+              B: "Factory workers may refuse to read letters.",
+              C: "The student should handle permissions carefully.",
+              D: "The archive will be closed for several months."
+            },
+            answer: "C",
+            clue: "be careful with permission; get a written consent form",
+            explanation: "教授强调 permission，并提醒采访录音要拿书面同意。"
+          },
+          {
+            id: "q14",
+            number: 14,
+            prompt: "Why should the sample be under eight minutes?",
+            options: {
+              A: "The radio station charges by the minute.",
+              B: "Mobile listeners often have limited attention time.",
+              C: "The professor dislikes long historical stories.",
+              D: "The archive only allows short recordings."
+            },
+            answer: "B",
+            clue: "listeners use the mobile app on buses or while walking",
+            explanation: "听众常在公交上或走路时用手机听，所以聚焦的短故事更合适。"
+          },
+          {
+            id: "q15",
+            number: 15,
+            prompt: "What will the man probably do next?",
+            options: {
+              A: "Send the professor a finished report.",
+              B: "Record a live program at the station.",
+              C: "Prepare a script and contact the archive.",
+              D: "Cancel his internship application."
+            },
+            answer: "C",
+            clue: "prepare a short script tonight and contact the archive tomorrow",
+            explanation: "男士结尾直接说明下一步：今晚准备短脚本，明天联系档案馆。"
+          }
+        ]
+      },
+      {
+        id: "passage-1",
+        label: "5",
+        section: "Section C",
+        kind: "听力篇章",
+        title: "2025年12月改编训练 Passage Questions 16 to 20",
+        sourceNote: "题型参考 CET-4 篇章中教育、健康和学习策略类高频话题；文本为原创改编。",
+        prompt: "Listen to an adapted passage and answer questions 16 to 20. The passage is played once in the real test, so train yourself to map cause and result.",
+        recordingHeading: "Questions 16 to 20 are based on the passage.",
+        audioIntro: "Passage one. Questions sixteen to twenty are based on the passage.",
+        transcript: [
+          "Many students believe that staying up late before an exam shows effort. A small study at North Valley College suggests the opposite may be true. Researchers followed one hundred first-year students for four weeks. The students who reviewed notes for thirty minutes before going to bed and then slept for about seven hours remembered more key ideas the next morning. Those who checked messages on their phones after midnight were more likely to report poor concentration in class. The researchers also found that short naps could help, but only when they lasted less than thirty minutes. Longer naps often made students feel heavy and delayed their night sleep. The study does not tell every student to follow the same schedule. Instead, it reminds them to keep a regular sleep routine, put phones away from the bed and avoid turning review into an all-night activity."
+        ],
+        vocab: ["stay up late", "suggest the opposite", "review notes", "poor concentration", "short naps", "regular sleep routine"],
+        tactics: ["篇章题先抓主旨：study suggests the opposite。", "比较结构 more likely, less than, longer naps 常是考点。", "最后一句 instead 后面通常给建议。"],
+        questions: [
+          {
+            id: "q16",
+            number: 16,
+            prompt: "What did the study mainly examine?",
+            options: {
+              A: "How sleep habits affect students' learning.",
+              B: "Why college students choose difficult courses.",
+              C: "How teachers prepare for final exams.",
+              D: "Why students prefer online notes."
+            },
+            answer: "A",
+            clue: "reviewed notes before going to bed and then slept",
+            explanation: "整篇围绕睡眠、复习和记忆效果之间的关系展开。"
+          },
+          {
+            id: "q17",
+            number: 17,
+            prompt: "Which students remembered more key ideas the next morning?",
+            options: {
+              A: "Those who read messages after midnight.",
+              B: "Those who reviewed briefly and slept about seven hours.",
+              C: "Those who drank coffee before every class.",
+              D: "Those who studied all night in the library."
+            },
+            answer: "B",
+            clue: "reviewed notes for thirty minutes before going to bed and then slept for about seven hours",
+            explanation: "材料明确说睡前复习三十分钟并睡约七小时的学生第二天记得更多。"
+          },
+          {
+            id: "q18",
+            number: 18,
+            prompt: "What problem was linked to checking phones after midnight?",
+            options: {
+              A: "Missing breakfast.",
+              B: "Losing class notes.",
+              C: "Poor concentration in class.",
+              D: "Arriving late for exams."
+            },
+            answer: "C",
+            clue: "more likely to report poor concentration in class",
+            explanation: "午夜后看手机与课堂注意力差相关。"
+          },
+          {
+            id: "q19",
+            number: 19,
+            prompt: "What does the passage say about naps?",
+            options: {
+              A: "All naps should be avoided by students.",
+              B: "Short naps can help when kept under thirty minutes.",
+              C: "Long naps always improve memory.",
+              D: "Naps work only after a big meal."
+            },
+            answer: "B",
+            clue: "short naps could help, but only when they lasted less than thirty minutes",
+            explanation: "短小睡有帮助，但条件是少于三十分钟。"
+          },
+          {
+            id: "q20",
+            number: 20,
+            prompt: "What is the main suggestion of the passage?",
+            options: {
+              A: "Keep a regular sleep routine while reviewing.",
+              B: "Take every exam early in the morning.",
+              C: "Use a phone to record all lectures.",
+              D: "Study only with classmates at night."
+            },
+            answer: "A",
+            clue: "keep a regular sleep routine, put phones away from the bed",
+            explanation: "结尾用 instead 提出建议：保持规律睡眠，把手机放远，避免通宵复习。"
+          }
+        ]
+      },
+      {
+        id: "passage-2",
+        label: "6",
+        section: "Section C",
+        kind: "听力篇章",
+        title: "2025年12月改编训练 Passages Questions 21 to 25",
+        sourceNote: "题型参考 CET-4 篇章中校园设施、环保和学生支持类话题；文本为原创改编。",
+        prompt: "Listen to two adapted short passages and answer questions 21 to 25. Mark the purpose, problem and solution in each passage.",
+        recordingHeading: "Questions 21 to 25 are based on the passages.",
+        audioIntro: "Passages two and three. Questions twenty-one to twenty-five are based on the passages.",
+        transcript: [
+          "Passage Two. Rivershire College has added fifty electric bicycles to its campus bike-sharing program. The main purpose is to reduce crowding on shuttle buses during the morning rush hour. Engineers placed charging stations near dormitories, the science building and the library. In the first two weeks, students praised the bikes but left many of them around bus stops instead of returning them to the marked areas. The college then introduced reward points for correct parking. The number of misplaced bikes fell sharply within a week.",
+          "Passage Three. A small thrift store on campus is becoming popular with first-year students. It sells used textbooks, kitchen tools, desk lamps and winter coats donated by graduating students. Money from the store goes to an emergency fund that helps students pay for meals or travel home during family difficulties. The store manager says the best donations are clean and usable items. Broken electronics and clothes that need repair create extra work and are often thrown away."
+        ],
+        vocab: ["electric bicycles", "shuttle buses", "charging stations", "reward points", "thrift store", "emergency fund"],
+        tactics: ["两个短篇连续播放时，先在题号旁标 Passage Two / Passage Three。", "purpose, problem, solution 是校园设施类篇章高频三连。", "donated by, goes to, best donations 分别对应来源、用途和要求。"],
+        questions: [
+          {
+            id: "q21",
+            number: 21,
+            prompt: "Why did Rivershire College add electric bicycles?",
+            options: {
+              A: "To replace all walking paths on campus.",
+              B: "To reduce crowding on morning shuttle buses.",
+              C: "To train engineering students after class.",
+              D: "To charge visitors for campus tours."
+            },
+            answer: "B",
+            clue: "reduce crowding on shuttle buses during the morning rush hour",
+            explanation: "主旨句说明新增电动自行车是为了缓解早高峰校车拥挤。"
+          },
+          {
+            id: "q22",
+            number: 22,
+            prompt: "What problem appeared in the first two weeks?",
+            options: {
+              A: "Many bikes were not parked in marked areas.",
+              B: "The charging stations stopped working.",
+              C: "Students refused to use electric bikes.",
+              D: "The science building lost electricity."
+            },
+            answer: "A",
+            clue: "left many of them around bus stops instead of returning them to the marked areas",
+            explanation: "问题是学生把车停在公交站附近，没有归还到标记区域。"
+          },
+          {
+            id: "q23",
+            number: 23,
+            prompt: "How did the college solve the parking problem?",
+            options: {
+              A: "It locked the bikes inside the library.",
+              B: "It hired more bus drivers.",
+              C: "It gave reward points for correct parking.",
+              D: "It asked freshmen to repair the bicycles."
+            },
+            answer: "C",
+            clue: "introduced reward points for correct parking",
+            explanation: "解决办法是正确停车获得积分。"
+          },
+          {
+            id: "q24",
+            number: 24,
+            prompt: "What does the campus thrift store do with its money?",
+            options: {
+              A: "It pays for a new sports center.",
+              B: "It supports an emergency fund for students.",
+              C: "It buys new clothes for graduating students.",
+              D: "It offers free bicycles to visitors."
+            },
+            answer: "B",
+            clue: "Money from the store goes to an emergency fund",
+            explanation: "二手店收入进入学生紧急援助基金。"
+          },
+          {
+            id: "q25",
+            number: 25,
+            prompt: "What kind of donations does the store manager prefer?",
+            options: {
+              A: "Clean and usable items.",
+              B: "Broken electronics for practice.",
+              C: "Clothes that need major repair.",
+              D: "Empty notebooks without covers."
+            },
+            answer: "A",
+            clue: "the best donations are clean and usable items",
+            explanation: "店长明确说最好的是干净且可用的物品。"
+          }
+        ]
+      }
+    ];
+
+    const readingSets = [
+      {
+        id: "reading-cloze-1",
+        label: "1",
+        section: "Part III",
+        kind: "选词填空",
+        title: "2025年12月改编训练 Reading Section A Questions 26 to 35",
+        sourceNote: "题型参考 CET-4 阅读 Section A 选词填空；文本为校园与科技话题原创改编。",
+        prompt: "Read the passage and choose the best word for each blank. Use each word only once.",
+        passageTitle: "A Better Way to Use Campus Data",
+        passage: [
+          "Universities collect large amounts of data about library use, course registration and campus transport. The goal is not to watch students, but to improve services. For example, when the library found that evening visits were ___26___ before final exams, it kept two reading rooms open later. When the bus system showed that some routes were ___27___ at eight in the morning, the university added smaller buses between dormitories and labs.",
+          "Data can also help students make better choices. A new advising tool gives students a weekly ___28___ of their study hours and suggests when they may need help. The tool does not make decisions for them. Instead, it offers ___29___ reminders, such as visiting a tutor or leaving more time for a writing assignment. To protect privacy, the university stores names separately and shares only ___30___ reports with departments.",
+          "Experts say the most important rule is transparency. Students should know what information is collected, how long it is kept and who can see it. If the rules are clear, data can become a ___31___ resource rather than a source of worry. Poorly explained systems, however, may create ___32___ and make students less willing to use helpful services. Good design therefore requires both technical skill and public ___33___. A successful system should be accurate, useful and ___34___ enough for ordinary students to understand. It should also allow students to correct mistakes when the information is ___35___."
+        ],
+        wordBank: {
+          A: "crowded",
+          B: "trust",
+          C: "private",
+          D: "summary",
+          E: "rising",
+          F: "confusion",
+          G: "valuable",
+          H: "simple",
+          I: "incorrect",
+          J: "limited",
+          K: "anonymous",
+          L: "technical",
+          M: "frequent",
+          N: "careful",
+          O: "balanced"
+        },
+        vocab: ["registration", "advising tool", "anonymous reports", "transparency", "public trust", "privacy"],
+        tactics: ["先判断空格词性，再看前后搭配。", "Section A 选词填空不要按顺序硬猜，先做形容词和名词特征明显的空。", "隐私、透明度、信任是近年阅读常见校园治理话题。"],
+        questions: [
+          { id: "r26", number: 26, prompt: "Blank 26", optionsFromBank: true, answer: "E", clue: "evening visits were rising before final exams", explanation: "期末前晚间到馆人数在上升，rising 作表语符合语义。" },
+          { id: "r27", number: 27, prompt: "Blank 27", optionsFromBank: true, answer: "A", clue: "some routes were crowded at eight", explanation: "八点部分路线拥挤，所以增加小巴。" },
+          { id: "r28", number: 28, prompt: "Blank 28", optionsFromBank: true, answer: "D", clue: "a weekly summary of their study hours", explanation: "每周学习时长的概览，用 summary。" },
+          { id: "r29", number: 29, prompt: "Blank 29", optionsFromBank: true, answer: "N", clue: "careful reminders", explanation: "提醒学生寻求辅导或预留写作时间，应是谨慎、细致的提醒。" },
+          { id: "r30", number: 30, prompt: "Blank 30", optionsFromBank: true, answer: "K", clue: "shares only anonymous reports", explanation: "为了保护隐私，只分享匿名报告。" },
+          { id: "r31", number: 31, prompt: "Blank 31", optionsFromBank: true, answer: "G", clue: "a valuable resource rather than a source of worry", explanation: "数据可成为有价值的资源。" },
+          { id: "r32", number: 32, prompt: "Blank 32", optionsFromBank: true, answer: "F", clue: "Poorly explained systems may create confusion", explanation: "解释不清的系统会造成困惑。" },
+          { id: "r33", number: 33, prompt: "Blank 33", optionsFromBank: true, answer: "B", clue: "technical skill and public trust", explanation: "技术技能与公众信任并列，是常见搭配。" },
+          { id: "r34", number: 34, prompt: "Blank 34", optionsFromBank: true, answer: "H", clue: "simple enough for ordinary students to understand", explanation: "普通学生能理解，系统应足够简单。" },
+          { id: "r35", number: 35, prompt: "Blank 35", optionsFromBank: true, answer: "I", clue: "correct mistakes when the information is incorrect", explanation: "允许学生在信息不正确时纠错。" }
+        ]
+      },
+      {
+        id: "reading-matching-1",
+        label: "2",
+        section: "Part III",
+        kind: "长篇阅读匹配",
+        title: "2025年12月改编训练 Reading Section B Questions 36 to 45",
+        sourceNote: "题型参考 CET-4 阅读 Section B 段落信息匹配；文本为学习与职业能力话题原创改编。",
+        prompt: "Match each statement with the paragraph that contains the information. You may choose a paragraph more than once.",
+        passageTitle: "Why Small Skills Matter",
+        paragraphs: {
+          A: "Employers often say that graduates need more than subject knowledge. They value small skills that make everyday work smoother: writing a clear email, asking a precise question and checking whether a task has really been completed.",
+          B: "These skills are sometimes called soft skills, but the name can be misleading. They are practical habits that can be observed, practiced and improved. A student who learns to summarize a meeting accurately saves time for everyone on the team.",
+          C: "Many universities now build such habits into ordinary courses instead of offering separate career lectures. In a biology class, students may be asked to explain lab results to non-specialists. In a history class, they may write a one-page brief for a local museum.",
+          D: "Feedback is essential. When teachers only give a final grade, students may not know which habit to improve. Short comments on organization, tone and evidence help them revise their work before the next assignment.",
+          E: "Technology has made small skills more visible. Online collaboration tools record deadlines, edits and messages. A team member who communicates late or unclearly can slow down a project even if their technical work is strong.",
+          F: "Students also need chances to practice in low-risk situations. Role-play interviews, peer review and short presentations allow them to make mistakes before they enter a workplace where the cost is higher.",
+          G: "Some people worry that focusing on workplace habits makes university education too narrow. Supporters answer that clear communication and responsible cooperation are valuable in public life as well as employment.",
+          H: "The challenge is assessment. A single test cannot measure patience, reliability or audience awareness very well. For that reason, many programs collect portfolios that show progress across several months."
+        },
+        vocab: ["subject knowledge", "soft skills", "non-specialists", "feedback", "low-risk situations", "portfolios"],
+        tactics: ["先浏览段落首句，给每段写 2-3 个中文标签。", "匹配题不要找完全重复词，注意同义替换：workplace habits = responsible cooperation。", "含 challenge, worry, feedback 的段落很容易被设题。"],
+        questions: [
+          { id: "r36", number: 36, prompt: "Some universities train practical habits through normal academic courses.", optionsFromParagraphs: true, answer: "C", clue: "build such habits into ordinary courses", explanation: "C 段说大学把这些习惯融入普通课程，而不是单独职业讲座。" },
+          { id: "r37", number: 37, prompt: "A misleading term may make practical habits seem less concrete than they are.", optionsFromParagraphs: true, answer: "B", clue: "soft skills... misleading; practical habits", explanation: "B 段直接指出 soft skills 这个名字有误导性。" },
+          { id: "r38", number: 38, prompt: "Digital tools can reveal communication problems inside a team.", optionsFromParagraphs: true, answer: "E", clue: "Online collaboration tools record deadlines, edits and messages", explanation: "E 段讲线上协作工具让小技能更可见。" },
+          { id: "r39", number: 39, prompt: "Brief comments help students know what to improve next time.", optionsFromParagraphs: true, answer: "D", clue: "Short comments on organization, tone and evidence", explanation: "D 段强调反馈的重要性。" },
+          { id: "r40", number: 40, prompt: "Practice should happen before mistakes become expensive.", optionsFromParagraphs: true, answer: "F", clue: "low-risk situations... before they enter a workplace", explanation: "F 段对应低风险练习环境。" },
+          { id: "r41", number: 41, prompt: "Small skills include writing clearly and asking exact questions.", optionsFromParagraphs: true, answer: "A", clue: "writing a clear email, asking a precise question", explanation: "A 段列出具体小技能。" },
+          { id: "r42", number: 42, prompt: "Supporters argue these habits are useful beyond employment.", optionsFromParagraphs: true, answer: "G", clue: "valuable in public life as well as employment", explanation: "G 段回应担忧，说明这些能力不只用于就业。" },
+          { id: "r43", number: 43, prompt: "Portfolios may be better than one test for judging long-term growth.", optionsFromParagraphs: true, answer: "H", clue: "collect portfolios that show progress across several months", explanation: "H 段讨论评估挑战和作品集。" },
+          { id: "r44", number: 44, prompt: "A person can hurt a project despite strong technical work.", optionsFromParagraphs: true, answer: "E", clue: "even if their technical work is strong", explanation: "E 段说沟通晚或不清楚会拖慢项目。" },
+          { id: "r45", number: 45, prompt: "A short accurate meeting summary can benefit the whole team.", optionsFromParagraphs: true, answer: "B", clue: "summarize a meeting accurately saves time", explanation: "B 段给出会议总结的例子。" }
+        ]
+      },
+      {
+        id: "reading-careful-1",
+        label: "3",
+        section: "Part III",
+        kind: "仔细阅读",
+        title: "2025年12月改编训练 Reading Section C Questions 46 to 55",
+        sourceNote: "题型参考 CET-4 阅读 Section C 仔细阅读两篇短文；文本与题目为原创改编。",
+        prompt: "Read two passages and choose the best answer to each question.",
+        passageTitle: "Careful Reading",
+        passage: [
+          "Passage One. Public libraries are changing from quiet storage rooms into active learning spaces. Many now lend tools, musical instruments and even small robots. The change does not mean books are less important. Instead, libraries are trying to support people who learn by doing. A teenager who borrows a repair kit may become more interested in engineering. A retired worker who attends a digital photo class may gain confidence using new devices. Librarians say the biggest challenge is not buying equipment but teaching people how to use it safely.",
+          "Passage Two. Food waste is often discussed as an environmental problem, but it is also a design problem. In many dining halls, trays encourage students to take more food than they can finish. When one university removed trays for a month, waste fell by nearly a quarter. Some students complained at first because carrying several plates was less convenient. Later, surveys showed that most students barely noticed the change. Managers concluded that small changes in the environment can guide behavior more effectively than posters asking people to be responsible."
+        ],
+        vocab: ["active learning spaces", "learn by doing", "confidence", "food waste", "dining halls", "guide behavior"],
+        tactics: ["仔细阅读先看题干，带着关键词回原文定位。", "but / instead / not...but 后常出现作者真正态度。", "实验结果题注意数字和结论之间的关系。"],
+        questions: [
+          {
+            id: "r46",
+            number: 46,
+            prompt: "What does the passage say about modern public libraries?",
+            options: {
+              A: "They have stopped lending books to teenagers.",
+              B: "They are becoming places for practical learning.",
+              C: "They mainly serve retired engineers.",
+              D: "They are replacing librarians with robots."
+            },
+            answer: "B",
+            clue: "changing... into active learning spaces; support people who learn by doing",
+            explanation: "第一篇主旨是图书馆支持动手学习。"
+          },
+          {
+            id: "r47",
+            number: 47,
+            prompt: "What is the biggest challenge for librarians?",
+            options: {
+              A: "Buying enough printed novels.",
+              B: "Finding teenagers interested in music.",
+              C: "Teaching users to handle equipment safely.",
+              D: "Persuading workers to retire later."
+            },
+            answer: "C",
+            clue: "the biggest challenge is not buying equipment but teaching people how to use it safely",
+            explanation: "not...but 结构给出重点：安全使用教学。"
+          },
+          {
+            id: "r48",
+            number: 48,
+            prompt: "What may happen when a teenager borrows a repair kit?",
+            options: {
+              A: "They may develop interest in engineering.",
+              B: "They may become a professional librarian.",
+              C: "They may stop using digital devices.",
+              D: "They may write a book about robots."
+            },
+            answer: "A",
+            clue: "may become more interested in engineering",
+            explanation: "原文例子直接对应 A。"
+          },
+          {
+            id: "r49",
+            number: 49,
+            prompt: "How much did food waste fall when trays were removed?",
+            options: {
+              A: "By nearly one tenth.",
+              B: "By nearly one quarter.",
+              C: "By almost one half.",
+              D: "By more than three quarters."
+            },
+            answer: "B",
+            clue: "waste fell by nearly a quarter",
+            explanation: "数字题定位 nearly a quarter。"
+          },
+          {
+            id: "r50",
+            number: 50,
+            prompt: "Why did some students complain at first?",
+            options: {
+              A: "The food became too expensive.",
+              B: "They had to carry plates less conveniently.",
+              C: "The posters were hard to understand.",
+              D: "They could not enter the dining hall."
+            },
+            answer: "B",
+            clue: "carrying several plates was less convenient",
+            explanation: "学生抱怨是因为没托盘后端盘子不方便。"
+          },
+          {
+            id: "r51",
+            number: 51,
+            prompt: "What did surveys later show?",
+            options: {
+              A: "Most students barely noticed the change.",
+              B: "Most students wanted larger trays back.",
+              C: "Students stopped eating in the dining hall.",
+              D: "Managers planned to print more posters."
+            },
+            answer: "A",
+            clue: "most students barely noticed the change",
+            explanation: "later surveys 后直接给出结果。"
+          },
+          {
+            id: "r52",
+            number: 52,
+            prompt: "What conclusion did managers reach?",
+            options: {
+              A: "Environmental posters are always enough.",
+              B: "Students should be punished for waste.",
+              C: "Small design changes can guide behavior well.",
+              D: "Dining halls should serve fewer vegetables."
+            },
+            answer: "C",
+            clue: "small changes in the environment can guide behavior",
+            explanation: "结论句说明环境设计的小改变比海报更有效。"
+          },
+          {
+            id: "r53",
+            number: 53,
+            prompt: "Which phrase best describes the author's attitude toward lending tools in libraries?",
+            options: {
+              A: "Generally supportive.",
+              B: "Strongly doubtful.",
+              C: "Completely indifferent.",
+              D: "Openly hostile."
+            },
+            answer: "A",
+            clue: "support people who learn by doing",
+            explanation: "作者用多个正面例子说明工具借阅的好处，态度总体支持。"
+          },
+          {
+            id: "r54",
+            number: 54,
+            prompt: "What connects the two passages?",
+            options: {
+              A: "Both show how small services can change behavior or learning.",
+              B: "Both argue that technology should be avoided.",
+              C: "Both describe the history of public education.",
+              D: "Both focus on problems caused by retired workers."
+            },
+            answer: "A",
+            clue: "libraries support learn-by-doing; dining hall design guides behavior",
+            explanation: "两篇都讲小的服务或设计改变如何影响学习和行为。"
+          },
+          {
+            id: "r55",
+            number: 55,
+            prompt: "What is the best title for Passage Two?",
+            options: {
+              A: "Why Posters Always Work",
+              B: "A Design Approach to Food Waste",
+              C: "The History of University Dining",
+              D: "How to Cook Without Trays"
+            },
+            answer: "B",
+            clue: "food waste... also a design problem",
+            explanation: "第二篇开头就点明食物浪费也是设计问题。"
+          }
+        ]
+      }
+    ];
+
+    const translationTasks = [
+      {
+        id: "translation-1",
+        label: "1",
+        section: "Part IV",
+        kind: "段落翻译",
+        title: "2025年12月改编训练 Translation 1",
+        sourceNote: "题型参考 CET-4 汉译英段落翻译常见文化与社会生活主题；中文材料为原创改编。",
+        prompt: "Translate the paragraph into English. Try to keep the meaning complete and the sentence structure natural.",
+        chinese: "近年来，越来越多的中国城市开始建设口袋公园。口袋公园通常面积不大，却离居民区很近。人们可以在这里散步、读书、聊天，也可以带孩子进行简单的户外活动。与大型公园相比，口袋公园更容易融入日常生活。它们不仅改善了城市环境，也让邻里之间有了更多交流的机会。",
+        reference: "In recent years, more and more Chinese cities have begun to build pocket parks. These parks are usually small, but they are close to residential communities. People can walk, read and chat there, and they can also take children for simple outdoor activities. Compared with large parks, pocket parks are easier to include in everyday life. They not only improve the urban environment, but also create more opportunities for neighbors to communicate with each other.",
+        vocab: ["pocket park", "residential community", "outdoor activities", "compared with", "urban environment", "communicate"],
+        tactics: ["先拆句：建设口袋公园、离居民区近、融入日常生活。", "翻译时优先保证意思完整，再调整从句和并列结构。", "not only... but also... 可用于最后一句。"],
+        rubric: ["关键词：口袋公园、居民区、日常生活、城市环境、邻里交流。", "句法：至少使用一次 compared with 或 not only...but also。", "表达：避免把“面积不大”直译成 area is not big，可用 small。", "检查：时态用现在完成或一般现在，保持全文一致。"]
+      },
+      {
+        id: "translation-2",
+        label: "2",
+        section: "Part IV",
+        kind: "段落翻译",
+        title: "2025年12月改编训练 Translation 2",
+        sourceNote: "题型参考 CET-4 汉译英段落翻译中科技与生活主题；中文材料为原创改编。",
+        prompt: "Translate the paragraph into English. Pay attention to logical connections.",
+        chinese: "移动支付已经深刻改变了中国人的日常消费方式。无论是在超市购物、乘坐公共交通，还是在小店买早餐，人们都可以用手机快速付款。移动支付的普及也促进了小微商户的发展，因为他们不再需要昂贵的收款设备。然而，用户仍然需要保护个人信息，并养成定期检查账单的习惯。",
+        reference: "Mobile payment has greatly changed the way Chinese people spend money in daily life. Whether they are shopping in a supermarket, taking public transport or buying breakfast at a small shop, people can pay quickly with their phones. The popularity of mobile payment has also supported the development of small businesses, because they no longer need expensive payment equipment. However, users still need to protect their personal information and develop the habit of checking their bills regularly.",
+        vocab: ["mobile payment", "public transport", "small businesses", "payment equipment", "personal information", "regularly"],
+        tactics: ["无论...还是... 可译为 whether...or。", "普及可用 popularity，不必每次都译成 popularization。", "最后一句 however 后转入风险提醒。"],
+        rubric: ["关键词：移动支付、日常消费、公共交通、小微商户、个人信息。", "句法：whether...or 结构覆盖并列场景。", "逻辑：because 和 however 的关系要清晰。", "检查：payment 和 pay 不要重复堆叠过多。"]
+      }
+    ];
+
+    const writingTasks = [
+      {
+        id: "writing-1",
+        label: "1",
+        section: "Part I",
+        kind: "短文写作",
+        title: "2025年12月改编训练 Writing 1",
+        sourceNote: "题型参考 CET-4 写作常见校园生活与观点论证题；题目为原创改编。",
+        prompt: "Directions: For this part, you are allowed 30 minutes to write an essay on the importance of learning to work with others. You should write at least 120 words but no more than 180 words.",
+        reference: "Learning to work with others is an important ability for college students. Most tasks in modern study and work require people to share information, solve problems and make decisions together. A student who can listen carefully and express ideas clearly is more likely to make real contributions to a team.\n\nThere are several ways to develop this ability. First, students should take group assignments seriously instead of dividing the work at the last minute. Second, they need to respect different opinions and explain their own reasons politely. Finally, after a project is finished, team members can review what went well and what should be improved.\n\nIn my view, cooperation is not just a useful skill for employment. It also helps us become more responsible and open-minded people.",
+        vocab: ["work with others", "share information", "make contributions", "group assignments", "respect different opinions", "open-minded"],
+        tactics: ["四级短文先用三段式：观点、方法/理由、总结。", "每段第一句要直接，避免开头绕太远。", "120-180 词之间更稳，写完检查动词时态和单复数。"],
+        rubric: ["内容：是否明确回应 cooperation / work with others。", "结构：三段式是否清楚，有无连接词。", "语言：是否有 2-3 个较稳的复合句。", "准确：拼写、主谓一致、冠词和名词单复数。"]
+      },
+      {
+        id: "writing-2",
+        label: "2",
+        section: "Part I",
+        kind: "短文写作",
+        title: "2025年12月改编训练 Writing 2",
+        sourceNote: "题型参考 CET-4 写作中建议类与校园现象类话题；题目为原创改编。",
+        prompt: "Directions: For this part, you are allowed 30 minutes to write an essay on how students can use digital tools wisely. You should write at least 120 words but no more than 180 words.",
+        reference: "Digital tools have become a normal part of college life. They help students search for information, organize notes and communicate with classmates. However, if these tools are used without self-control, they may also waste time and reduce attention.\n\nTo use digital tools wisely, students should first choose tools that meet real learning needs. Downloading too many apps often creates more confusion than convenience. Second, they can set clear time limits for social media and entertainment. Third, when working on important tasks, students should turn off unnecessary notifications so that they can focus.\n\nIn short, digital tools are useful only when we remain the users rather than become controlled by them. Wise use of technology can make learning more efficient and balanced.",
+        vocab: ["digital tools", "self-control", "reduce attention", "learning needs", "notifications", "efficient and balanced"],
+        tactics: ["这类题适合 problem-solution 结构。", "however 后写风险，to use...wisely 后给建议。", "结尾用一句观点升华即可，不要另起新话题。"],
+        rubric: ["内容：是否同时写到好处、风险和建议。", "结构：problem-solution 是否清楚。", "词汇：tool, app, notification, attention 是否使用准确。", "长度：尽量控制在 120-180 词。"]
+      }
+    ];
+
+    const skillOrder = ["listening", "reading", "translation", "writing", "cloud"];
+    const skillMeta = {
+      listening: { label: "听力", loop: "四级听力整卷轮训", sub: "25 题 · 6 组 · 听后答题", stateKey: "current", sets: practiceSets },
+      reading: { label: "阅读", loop: "四级阅读分项轮训", sub: "30 题 · 3 组 · 选词/匹配/仔细阅读", stateKey: "readingCurrent", sets: readingSets },
+      translation: { label: "翻译", loop: "四级翻译专项训练", sub: "2 段 · 汉译英 · 参考答案复盘", stateKey: "translationCurrent", sets: translationTasks },
+      writing: { label: "写作", loop: "四级写作专项训练", sub: "2 篇 · 观点/建议类 · 自评清单", stateKey: "writingCurrent", sets: writingTasks },
+      cloud: { label: "多设备", loop: "云端与多设备运行", sub: "进度码迁移 · 静态部署清单", stateKey: "cloudCurrent", sets: [{ id: "cloud-panel", label: "1", kind: "部署与同步", title: "多设备运行方案" }] }
+    };
+
+    const state = loadState();
+    let speech = null;
+    let playbackTimer = null;
+    let playbackStartedAt = 0;
+    let playbackStartProgress = 0;
+    let playbackTargetSeconds = 0;
+    let toastTimer = null;
+    let waveFrame = 0;
+    let waveRunning = false;
+
+    const refs = {
+      examDateLabel: document.getElementById("examDateLabel"),
+      countdownDays: document.getElementById("countdownDays"),
+      skillProgress: document.getElementById("skillProgress"),
+      stepList: document.getElementById("stepList"),
+      currentLoop: document.getElementById("currentLoop"),
+      loopSub: document.getElementById("loopSub"),
+      sectionKind: document.getElementById("sectionKind"),
+      mainTitle: document.getElementById("mainTitle"),
+      groupCount: document.getElementById("groupCount"),
+      toolbar: document.querySelector(".toolbar"),
+      promptSection: document.getElementById("promptSection"),
+      promptText: document.getElementById("promptText"),
+      recordingHeading: document.getElementById("recordingHeading"),
+      questionLines: document.getElementById("questionLines"),
+      audioSource: document.getElementById("audioSource"),
+      audioProgress: document.getElementById("audioProgress"),
+      currentTime: document.getElementById("currentTime"),
+      totalTime: document.getElementById("totalTime"),
+      playStatus: document.getElementById("playStatus"),
+      transcriptPanel: document.getElementById("transcriptPanel"),
+      transcriptBody: document.getElementById("transcriptBody"),
+      vocabList: document.getElementById("vocabList"),
+      answerTabs: document.getElementById("answerTabs"),
+      answeredCount: document.getElementById("answeredCount"),
+      questions: document.getElementById("questions"),
+      scoreText: document.getElementById("scoreText"),
+      submitHint: document.getElementById("submitHint"),
+      liveExplain: document.getElementById("liveExplain"),
+      nextMove: document.getElementById("nextMove"),
+      sourceNote: document.getElementById("sourceNote"),
+      highFrequency: document.getElementById("highFrequency"),
+      studyTactic: document.getElementById("studyTactic"),
+      diagnosis: document.getElementById("diagnosis"),
+      toast: document.getElementById("toast")
+    };
+
+    function loadState() {
+      const fallback = {
+        activeSkill: "listening",
+        current: 0,
+        readingCurrent: 0,
+        translationCurrent: 0,
+        writingCurrent: 0,
+        cloudCurrent: 0,
+        answers: {},
+        drafts: {},
+        submitted: {},
+        speed: 1,
+        transcriptVisible: false,
+        analysisVisible: false,
+        audioProgress: 0
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        return saved ? { ...fallback, ...saved } : fallback;
+      } catch (error) {
+        return fallback;
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function activeSkill() {
+      return skillMeta[state.activeSkill] ? state.activeSkill : "listening";
+    }
+
+    function activeConfig() {
+      return skillMeta[activeSkill()];
+    }
+
+    function allQuestions(skill = "all") {
+      const listeningQuestions = practiceSets.flatMap((set) => set.questions.map((question) => ({ ...question, setId: set.id, skill: "listening" })));
+      const readingQuestions = readingSets.flatMap((set) => set.questions.map((question) => ({ ...question, setId: set.id, skill: "reading" })));
+      if (skill === "listening") return listeningQuestions;
+      if (skill === "reading") return readingQuestions;
+      return [...listeningQuestions, ...readingQuestions];
+    }
+
+    function currentSet() {
+      return practiceSets[state.current] || practiceSets[0];
+    }
+
+    function currentTask() {
+      const config = activeConfig();
+      const index = Number(state[config.stateKey] || 0);
+      return config.sets[index] || config.sets[0];
+    }
+
+    function activeQuestions() {
+      const task = currentTask();
+      return task.questions || [];
+    }
+
+    function isSubmitted(set = currentTask()) {
+      return Boolean(state.submitted[set.id]);
+    }
+
+    function groupAnswers(set = currentTask()) {
+      return (set.questions || []).map((question) => state.answers[question.id]).filter(Boolean);
+    }
+
+    function groupScore(set = currentTask()) {
+      return (set.questions || []).reduce((count, question) => count + (state.answers[question.id] === question.answer ? 1 : 0), 0);
+    }
+
+    function productionDone(skill) {
+      const tasks = skillMeta[skill].sets;
+      return tasks.filter((task) => (state.drafts[task.id] || "").trim().length > 0).length;
+    }
+
+    function productionSubmitted(skill) {
+      const tasks = skillMeta[skill].sets;
+      return tasks.filter((task) => state.submitted[task.id]).length;
+    }
+
+    function skillStats(skill) {
+      if (skill === "translation" || skill === "writing") {
+        const total = skillMeta[skill].sets.length;
+        const answered = productionDone(skill);
+        const submitted = productionSubmitted(skill);
+        return { answered, correct: submitted, wrong: 0, submitted, total };
+      }
+
+      if (skill === "cloud") {
+        return { answered: 1, correct: 0, wrong: 0, submitted: 0, total: 1 };
+      }
+
+      const questions = allQuestions(skill);
+      const answered = questions.filter((question) => state.answers[question.id]).length;
+      const submittedQuestions = questions.filter((question) => state.submitted[question.setId]);
+      const correct = submittedQuestions.filter((question) => state.answers[question.id] === question.answer).length;
+      const wrong = submittedQuestions.filter((question) => state.answers[question.id] && state.answers[question.id] !== question.answer).length;
+      const submitted = submittedQuestions.length;
+      return { answered, correct, wrong, submitted, total: questions.length };
+    }
+
+    function totalStats() {
+      const objective = allQuestions();
+      const subjectiveTotal = translationTasks.length + writingTasks.length;
+      const answered = objective.filter((question) => state.answers[question.id]).length + productionDone("translation") + productionDone("writing");
+      const submittedQuestions = objective.filter((question) => state.submitted[question.setId]);
+      const correct = submittedQuestions.filter((question) => state.answers[question.id] === question.answer).length + productionSubmitted("translation") + productionSubmitted("writing");
+      const wrong = submittedQuestions.filter((question) => state.answers[question.id] && state.answers[question.id] !== question.answer).length;
+      const submitted = submittedQuestions.length + productionSubmitted("translation") + productionSubmitted("writing");
+      return { answered, correct, wrong, submitted, total: objective.length + subjectiveTotal };
+    }
+
+    function formatTime(totalSeconds) {
+      const safeSeconds = Math.max(0, Math.round(totalSeconds));
+      const minutes = Math.floor(safeSeconds / 60);
+      const seconds = String(safeSeconds % 60).padStart(2, "0");
+      return `${minutes}:${seconds}`;
+    }
+
+    function buildSpeechText(set) {
+      const questionText = set.questions
+        .map((question) => `Question ${question.number}. ${question.prompt}`)
+        .join(" ");
+      return `${set.audioIntro} ${set.transcript.join(" ")} ${questionText}`;
+    }
+
+    function estimateDuration(set) {
+      const wordCount = buildSpeechText(set).split(/\s+/).filter(Boolean).length;
+      return Math.max(75, Math.round((wordCount / 128) * 60));
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = Math.ceil((EXAM_DATE - now) / 86400000);
+      refs.examDateLabel.textContent = "距 2026.06.13";
+      refs.countdownDays.textContent = `${Math.max(diff, 0)} 天`;
+    }
+
+    function render() {
+      updateCountdown();
+      renderLeftRail();
+      renderMain();
+      renderInsight();
+      updateAudioProgressLabels();
+      renderWave();
+      saveState();
+    }
+
+    function renderLeftRail() {
+      const config = activeConfig();
+      refs.currentLoop.textContent = config.loop;
+      refs.loopSub.textContent = config.sub;
+      refs.skillProgress.innerHTML = skillOrder.map((skill) => {
+        const stats = skillStats(skill);
+        const progress = Math.round((stats.answered / stats.total) * 100);
+        const meta = skill === "cloud"
+          ? "导出/导入进度 · 云端部署"
+          : `任务 ${stats.answered}/${stats.total} · ${progress}%`;
+        return skillCard(skillMeta[skill].label, meta, progress, activeSkill() === skill, skill);
+      }).join("");
+
+      refs.stepList.innerHTML = config.sets.map((set, index) => {
+        const answered = groupAnswers(set).length;
+        const submitted = isSubmitted(set);
+        const total = (set.questions || []).length;
+        const draftLength = (state.drafts[set.id] || "").trim().length;
+        const score = total
+          ? (submitted ? `${groupScore(set)}/${total}` : `${answered}/${total}`)
+          : (submitted ? "已提交" : `${draftLength} 字符`);
+        const currentIndex = Number(state[config.stateKey] || 0);
+        return `
+          <button class="step-item ${index === currentIndex ? "active" : ""}" type="button" data-action="select-task" data-index="${index}">
+            <span class="step-num">${index + 1}</span>
+            <span>
+              <span class="step-title">${escapeHtml(set.kind)}</span>
+              <span class="mini">${escapeHtml((set.title || "").replace("2025年12月改编训练 ", ""))}</span>
+              <span class="mini">${submitted ? "已提交" : "进行中"} · ${score}</span>
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function skillCard(name, meta, progress, active, skill) {
+      return `
+        <button class="skill-card ${active ? "active" : ""}" type="button" data-action="select-skill" data-skill="${skill}">
+          <div class="skill-title">
+            <span>${name}</span>
+            <span>${progress}%</span>
+          </div>
+          <div class="mini">${meta}</div>
+          <div class="meter"><span style="width: ${progress}%"></span></div>
+        </button>
+      `;
+    }
+
+    function renderListeningToolbar() {
+      refs.toolbar.innerHTML = `
+        <button class="btn primary" type="button" data-action="play" title="播放或继续朗读">▶ 播放/继续</button>
+        <button class="btn" type="button" data-action="pause" title="暂停朗读">Ⅱ 暂停</button>
+        <button class="btn" type="button" data-action="play-from-progress" title="从进度条所在位置重新朗读">↦ 从进度条播放</button>
+        <div class="speed-group" role="group" aria-label="播放语速">
+          <button type="button" data-action="speed" data-speed="0.9">0.9x</button>
+          <button type="button" data-action="speed" data-speed="1">1.0x</button>
+          <button type="button" data-action="speed" data-speed="1.15">1.15x</button>
+        </div>
+        <button class="btn" type="button" data-action="toggle-transcript" title="显示或隐藏逐句原文和生词">☰ 逐句词汇</button>
+      `;
+    }
+
+    function renderStudyToolbar() {
+      refs.toolbar.innerHTML = `
+        <button class="btn primary" type="button" data-action="submit-group" title="提交当前训练">✓ 提交/完成</button>
+        <button class="btn" type="button" data-action="toggle-analysis" title="显示或隐藏解析与参考答案">☑ 解析/参考</button>
+        <button class="btn" type="button" data-action="restart-group" title="清空当前训练">↺ 重开本组</button>
+        <button class="btn" type="button" data-action="select-skill" data-skill="cloud" title="导出进度或查看部署">☁ 多设备</button>
+      `;
+    }
+
+    function setListeningPanels(visible) {
+      const audioPanel = refs.audioSource.closest(".audio-panel");
+      if (audioPanel) audioPanel.style.display = visible ? "" : "none";
+      if (!visible) stopSpeech();
+    }
+
+    function renderMain() {
+      if (activeSkill() === "reading") {
+        renderReadingMain();
+        return;
+      }
+      if (activeSkill() === "translation" || activeSkill() === "writing") {
+        renderProductionMain();
+        return;
+      }
+      if (activeSkill() === "cloud") {
+        renderCloudMain();
+        return;
+      }
+      renderListeningMain();
+    }
+
+    function renderListeningMain() {
+      renderListeningToolbar();
+      setListeningPanels(true);
+      const set = currentSet();
+      const submitted = isSubmitted(set);
+      const answered = groupAnswers(set).length;
+      const duration = estimateDuration(set);
+
+      refs.sectionKind.textContent = `${set.kind} · ${set.section}`;
+      refs.mainTitle.textContent = set.title;
+      refs.groupCount.textContent = `本组 ${set.questions.length} 题`;
+      refs.promptSection.textContent = set.section;
+      refs.promptText.textContent = set.prompt;
+      refs.recordingHeading.textContent = set.recordingHeading;
+      refs.questionLines.innerHTML = set.questions
+        .map((question) => `<li>Question ${question.number}</li>`)
+        .join("");
+      refs.audioSource.textContent = `模拟 MP3 音频：${set.kind} · 浏览器语音合成朗读。`;
+      refs.totalTime.textContent = formatTime(duration);
+      refs.transcriptPanel.classList.toggle("visible", state.transcriptVisible);
+      refs.transcriptBody.innerHTML = set.transcript.map((line) => `<p>${escapeHtml(line)}</p>`).join("");
+      refs.vocabList.innerHTML = set.vocab.map((item) => `<span class="vocab-tag">${escapeHtml(item)}</span>`).join("");
+      refs.answerTabs.innerHTML = set.questions.map((question) => {
+        const answer = state.answers[question.id];
+        let status = answer ? "answered" : "";
+        if (submitted && answer === question.answer) status = "correct";
+        if (submitted && answer && answer !== question.answer) status = "wrong";
+        return `<button class="qtab ${status}" type="button" data-action="jump-question" data-question="${question.number}">${question.number}</button>`;
+      }).join("");
+      refs.answeredCount.textContent = `已选 ${answered}/${set.questions.length}`;
+      refs.questions.innerHTML = set.questions.map((question) => questionBlock(question, submitted)).join("");
+
+      if (submitted) {
+        refs.scoreText.textContent = `本组得分 ${groupScore(set)}/${set.questions.length}`;
+        refs.submitHint.textContent = "错题已标红，建议打开逐句词汇复盘定位句。";
+      } else {
+        refs.scoreText.textContent = "本组待提交";
+        refs.submitHint.textContent = answered === set.questions.length ? "可以提交本组。" : `还差 ${set.questions.length - answered} 题未选。`;
+      }
+
+      document.querySelectorAll(".speed-group button").forEach((button) => {
+        button.classList.toggle("active", Number(button.dataset.speed) === Number(state.speed));
+      });
+    }
+
+    function questionOptions(question, set = currentTask()) {
+      if (question.options) return question.options;
+      if (question.optionsFromBank) return set.wordBank || {};
+      if (question.optionsFromParagraphs) {
+        return Object.fromEntries(Object.keys(set.paragraphs || {}).map((key) => [key, `Paragraph ${key}`]));
+      }
+      return {};
+    }
+
+    function questionBlock(question, submitted, set = currentTask()) {
+      const selected = state.answers[question.id];
+      const explainVisible = state.analysisVisible || submitted;
+      const optionHtml = Object.entries(questionOptions(question, set)).map(([letter, text]) => {
+        let status = selected === letter ? "selected" : "";
+        if (submitted && letter === question.answer) status += " correct";
+        if (submitted && selected === letter && letter !== question.answer) status += " wrong";
+        return `
+          <label class="option ${status.trim()}">
+            <input type="radio" name="${question.id}" value="${letter}" ${selected === letter ? "checked" : ""}>
+            <span class="choice-letter">${letter}</span>
+            <span>${escapeHtml(text)}</span>
+          </label>
+        `;
+      }).join("");
+
+      return `
+        <article class="question-block ${explainVisible ? "show-explain" : ""}" id="q-${question.number}">
+          <div class="question-title">${question.number}. ${escapeHtml(question.prompt)}</div>
+          <div class="options" data-question-id="${question.id}">
+            ${optionHtml}
+          </div>
+          <div class="explain">
+            <p><strong>答案 ${question.answer}</strong> · 定位句：${escapeHtml(question.clue)}</p>
+            <p>${escapeHtml(question.explanation)}</p>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderReadingMain() {
+      renderStudyToolbar();
+      setListeningPanels(false);
+      const set = currentTask();
+      const submitted = isSubmitted(set);
+      const answered = groupAnswers(set).length;
+
+      refs.sectionKind.textContent = `${set.kind} · ${set.section}`;
+      refs.mainTitle.textContent = set.title;
+      refs.groupCount.textContent = `本组 ${set.questions.length} 题`;
+      refs.promptSection.textContent = set.section;
+      refs.promptText.textContent = set.prompt;
+      refs.recordingHeading.textContent = set.passageTitle;
+      refs.questionLines.innerHTML = set.questions.map((question) => `<li>Question ${question.number}</li>`).join("");
+      refs.transcriptPanel.classList.add("visible");
+      refs.transcriptBody.innerHTML = readingMaterialHtml(set);
+      refs.vocabList.innerHTML = (set.vocab || []).map((item) => `<span class="vocab-tag">${escapeHtml(item)}</span>`).join("");
+      refs.answerTabs.innerHTML = set.questions.map((question) => {
+        const answer = state.answers[question.id];
+        let status = answer ? "answered" : "";
+        if (submitted && answer === question.answer) status = "correct";
+        if (submitted && answer && answer !== question.answer) status = "wrong";
+        return `<button class="qtab ${status}" type="button" data-action="jump-question" data-question="${question.number}">${question.number}</button>`;
+      }).join("");
+      refs.answeredCount.textContent = `已选 ${answered}/${set.questions.length}`;
+      refs.questions.innerHTML = set.questions.map((question) => questionBlock(question, submitted, set)).join("");
+
+      if (submitted) {
+        refs.scoreText.textContent = `本组得分 ${groupScore(set)}/${set.questions.length}`;
+        refs.submitHint.textContent = "阅读解析已展开，建议回到原文定位同义替换。";
+      } else {
+        refs.scoreText.textContent = "本组待提交";
+        refs.submitHint.textContent = answered === set.questions.length ? "可以提交本组。" : `还差 ${set.questions.length - answered} 题未选。`;
+      }
+    }
+
+    function readingMaterialHtml(set) {
+      if (set.paragraphs) {
+        return `
+          <div class="reading-passage">
+            ${Object.entries(set.paragraphs).map(([key, text]) => `<p><strong>${key}.</strong> ${escapeHtml(text)}</p>`).join("")}
+          </div>
+        `;
+      }
+
+      const passageHtml = (set.passage || []).map((paragraph) => {
+        const marked = escapeHtml(paragraph).replace(/___(\d+)___/g, '<span class="blank">$1</span>');
+        return `<p>${marked}</p>`;
+      }).join("");
+      const bankHtml = set.wordBank
+        ? `<div class="word-bank">${Object.entries(set.wordBank).map(([key, word]) => `<span class="word-chip">${key}. ${escapeHtml(word)}</span>`).join("")}</div>`
+        : "";
+      return `<div class="reading-passage">${passageHtml}</div>${bankHtml}`;
+    }
+
+    function renderProductionMain() {
+      renderStudyToolbar();
+      setListeningPanels(false);
+      const skill = activeSkill();
+      const task = currentTask();
+      const submitted = isSubmitted(task);
+      const draft = state.drafts[task.id] || "";
+      const isTranslation = skill === "translation";
+
+      refs.sectionKind.textContent = `${task.kind} · ${task.section}`;
+      refs.mainTitle.textContent = task.title;
+      refs.groupCount.textContent = isTranslation ? "汉译英" : "120-180 词";
+      refs.promptSection.textContent = task.section;
+      refs.promptText.textContent = task.prompt;
+      refs.recordingHeading.textContent = isTranslation ? "Chinese Paragraph" : "Writing Prompt";
+      refs.questionLines.innerHTML = `<li>${isTranslation ? "Translate the paragraph" : "Write your essay"}</li>`;
+      refs.transcriptPanel.classList.add("visible");
+      refs.transcriptBody.innerHTML = `<div class="reading-passage"><p>${escapeHtml(isTranslation ? task.chinese : task.prompt)}</p></div>`;
+      refs.vocabList.innerHTML = (task.vocab || []).map((item) => `<span class="vocab-tag">${escapeHtml(item)}</span>`).join("");
+      refs.answerTabs.innerHTML = skillMeta[skill].sets.map((item, index) => {
+        const currentIndex = Number(state[skillMeta[skill].stateKey] || 0);
+        const done = (state.drafts[item.id] || "").trim();
+        const status = state.submitted[item.id] ? "correct" : done ? "answered" : "";
+        return `<button class="qtab ${index === currentIndex ? "answered" : status}" type="button" data-action="select-task" data-index="${index}">${index + 1}</button>`;
+      }).join("");
+      refs.answeredCount.textContent = draft.trim() ? `${draft.trim().length} 字符` : "未作答";
+      refs.questions.innerHTML = `
+        <section class="module-panel">
+          <div class="module-head">
+            <span>${isTranslation ? "你的译文" : "你的作文"}</span>
+            <span class="mini">${isTranslation ? "建议先直译，再润色" : "建议 120-180 词"}</span>
+          </div>
+          <div class="module-body">
+            <textarea class="draft-area" data-draft-id="${task.id}" placeholder="${isTranslation ? "在这里输入英文译文..." : "在这里输入英文作文..."}">${escapeHtml(draft)}</textarea>
+            <div class="rubric-grid">
+              ${task.rubric.map((item) => `<div class="rubric-item">${escapeHtml(item)}</div>`).join("")}
+            </div>
+            <div class="reference-answer ${submitted || state.analysisVisible ? "visible" : ""}">
+              <strong>参考答案</strong>
+              ${task.reference.split("\n").map((line) => `<p>${escapeHtml(line)}</p>`).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+
+      refs.scoreText.textContent = submitted ? "已完成，可按清单自评" : "主观题待完成";
+      refs.submitHint.textContent = submitted ? "参考答案已展开，重点对照结构和关键词。" : "输入后提交即可显示参考答案和复盘建议。";
+    }
+
+    function renderCloudMain() {
+      renderStudyToolbar();
+      setListeningPanels(false);
+      const exported = exportProgressCode(false);
+      refs.sectionKind.textContent = "多设备 · Cloud";
+      refs.mainTitle.textContent = "多设备运行与云端部署";
+      refs.groupCount.textContent = "静态网页";
+      refs.promptSection.textContent = "Cloud";
+      refs.promptText.textContent = "这个训练舱是纯静态网页，可以部署到 GitHub Pages、Netlify、Vercel 或任意静态网站空间。当前我先提供进度码迁移和部署清单。";
+      refs.recordingHeading.textContent = "Progress Sync";
+      refs.questionLines.innerHTML = "<li>导出本机进度</li><li>在另一台设备导入</li><li>选择平台后再上传</li>";
+      refs.transcriptPanel.classList.add("visible");
+      refs.transcriptBody.innerHTML = `
+        <div class="reading-passage">
+          <p><strong>方案 A：</strong>只要多设备打开同一个云端网址，就能运行同一套训练题；答题进度默认保存在各自设备浏览器里。</p>
+          <p><strong>方案 B：</strong>用下方进度码导出/导入，可以把本机作答记录迁移到另一台设备。</p>
+          <p><strong>方案 C：</strong>如果你希望真正自动云同步，需要接入 Supabase、Firebase 或自己的后端数据库；这会涉及账号、网络上传和访问权限，上传前我会再向你确认。</p>
+        </div>
+      `;
+      refs.vocabList.innerHTML = ["GitHub Pages", "Netlify", "Vercel", "localStorage", "进度码", "静态部署"].map((item) => `<span class="vocab-tag">${item}</span>`).join("");
+      refs.answerTabs.innerHTML = `<button class="qtab answered" type="button">1</button>`;
+      refs.answeredCount.textContent = "部署准备";
+      refs.questions.innerHTML = `
+        <section class="module-panel">
+          <div class="module-head">
+            <span>进度码</span>
+            <span class="mini">包含当前答案和草稿，只在你自己设备间使用</span>
+          </div>
+          <div class="module-body">
+            <textarea class="sync-code" id="syncCode">${escapeHtml(exported)}</textarea>
+            <div class="toolbar" style="margin-top: 12px;">
+              <button class="btn primary" type="button" data-action="copy-progress">复制进度码</button>
+              <button class="btn" type="button" data-action="import-progress">导入进度码</button>
+              <button class="btn" type="button" data-action="download-deploy-note">生成部署说明</button>
+            </div>
+          </div>
+        </section>
+        <section class="module-panel">
+          <div class="module-head">云端部署清单</div>
+          <div class="module-body">
+            <p>1. 把 <strong>D:\\cet4-listening-training\\index.html</strong> 放到静态网站仓库或平台。</p>
+            <p>2. 平台构建命令留空，发布目录设为根目录。</p>
+            <p>3. 得到公网 URL 后，手机、平板、电脑都可打开训练。</p>
+            <p>4. 若要账号级同步，需要再接一个数据库服务。</p>
+          </div>
+        </section>
+      `;
+      refs.scoreText.textContent = "可部署到云端";
+      refs.submitHint.textContent = "真正上传前需要你选择平台并确认账号/项目。";
+    }
+
+    function renderInsight() {
+      const set = currentTask();
+      const submitted = isSubmitted(set);
+      const stats = totalStats();
+      const questions = set.questions || [];
+      const wrongQuestions = questions.filter((question) => submitted && state.answers[question.id] !== question.answer);
+      const unanswered = questions.length - groupAnswers(set).length;
+
+      if (activeSkill() === "cloud") {
+        refs.liveExplain.textContent = "当前页面已经是纯静态结构，适合直接部署到静态网站平台。";
+        refs.nextMove.textContent = "先用进度码在另一台设备测试迁移；若要我上传，请告诉我目标平台。";
+      } else if (activeSkill() === "translation" || activeSkill() === "writing") {
+        const draftLength = (state.drafts[set.id] || "").trim().length;
+        refs.liveExplain.textContent = submitted
+          ? "参考答案已展开。主观题重点看内容完整、结构清晰和语言准确，不建议逐字背范文。"
+          : `当前草稿 ${draftLength} 字符。完成后提交即可打开参考答案和自评清单。`;
+        refs.nextMove.textContent = submitted
+          ? "对照清单标出 3 处可改进表达，再重写一版更稳。"
+          : "先写完整版本，不要边写边查太久；第二遍再优化词句。";
+      } else if (submitted && wrongQuestions.length) {
+        refs.liveExplain.innerHTML = `本组错 ${wrongQuestions.length} 题。优先复盘 ${wrongQuestions.map((q) => `Q${q.number}`).join("、")}，把定位句读到能复述为止。`;
+      } else if (submitted) {
+        refs.liveExplain.textContent = activeSkill() === "listening"
+          ? "本组全对。建议用 1.15x 重听一次，训练信息密度和反应速度。"
+          : "本组全对。建议回到原文，把每题定位句和选项同义替换标出来。";
+      } else {
+        refs.liveExplain.textContent = "先完成本组选择，提交后这里会显示定位句、错因和高频项。";
+      }
+
+      if (activeSkill() === "listening" || activeSkill() === "reading") {
+        refs.nextMove.textContent = submitted
+          ? (activeSkill() === "listening" ? "打开逐句词汇，重听错题所在段落。若本组全对，进入下一题组保持节奏。" : "回到阅读材料，标出每道题的定位句和替换词。")
+          : unanswered > 0
+            ? `本组还有 ${unanswered} 题未选。${activeSkill() === "listening" ? "先完整听一遍，再拖动进度条做精听。" : "先定位段落，再排除干扰项。"}`
+            : "本组选项已完成，可以提交查看解析。";
+      }
+
+      refs.sourceNote.textContent = set.sourceNote || "本面板用于本地进度迁移和静态部署准备；未连接任何第三方云账号。";
+      refs.highFrequency.innerHTML = (set.vocab || ["多设备运行", "静态部署", "进度迁移"]).map((item) => `<span class="vocab-tag">${escapeHtml(item)}</span>`).join(" ");
+      refs.studyTactic.innerHTML = (set.tactics || ["本地进度保存在浏览器 localStorage。", "进度码可在不同设备间迁移答案和草稿。", "上传云端前需要确认目标平台和账号。"]).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+      refs.diagnosis.innerHTML = `
+        <div class="stat"><strong>${stats.answered}/${stats.total}</strong><span class="mini">总完成项</span></div>
+        <div class="stat"><strong>${stats.submitted}</strong><span class="mini">已提交项</span></div>
+        <div class="stat"><strong>${stats.correct}</strong><span class="mini">累计正确</span></div>
+        <div class="stat"><strong>${stats.wrong}</strong><span class="mini">累计错题</span></div>
+      `;
+    }
+
+    function updateAudioProgressLabels() {
+      const duration = estimateDuration(currentSet());
+      const progress = Number(state.audioProgress || 0);
+      refs.audioProgress.value = String(progress);
+      refs.currentTime.textContent = formatTime((duration * progress) / 1000);
+      refs.totalTime.textContent = formatTime(duration);
+    }
+
+    function selectSet(index) {
+      if (index === state.current) return;
+      stopSpeech();
+      state.current = index;
+      state.audioProgress = 0;
+      state.analysisVisible = false;
+      render();
+    }
+
+    function selectSkill(skill) {
+      if (!skillMeta[skill]) return;
+      stopSpeech();
+      state.activeSkill = skill;
+      state.analysisVisible = false;
+      if (skill !== "listening") refs.transcriptPanel.classList.add("visible");
+      render();
+    }
+
+    function selectTask(index) {
+      const config = activeConfig();
+      const safeIndex = Math.max(0, Math.min(index, config.sets.length - 1));
+      if (activeSkill() === "listening") {
+        selectSet(safeIndex);
+        return;
+      }
+      stopSpeech();
+      state[config.stateKey] = safeIndex;
+      state.analysisVisible = false;
+      render();
+    }
+
+    function chooseAnswer(questionId, value) {
+      state.answers[questionId] = value;
+      saveState();
+      render();
+    }
+
+    function submitGroup() {
+      const set = currentTask();
+      const questions = set.questions || [];
+      if (!questions.length) {
+        const draft = (state.drafts[set.id] || "").trim();
+        if (activeSkill() === "cloud") {
+          showToast("多设备面板不需要提交，直接复制进度码或查看部署清单。");
+          return;
+        }
+        if (!draft) {
+          showToast("先输入你的答案，再提交查看参考答案。");
+          return;
+        }
+        state.submitted[set.id] = true;
+        state.analysisVisible = true;
+        showToast("已完成，参考答案已展开。");
+        render();
+        return;
+      }
+
+      const unanswered = questions.filter((question) => !state.answers[question.id]);
+      if (unanswered.length) {
+        showToast(`本组还有 ${unanswered.length} 题未选，先补全再提交。`);
+        return;
+      }
+      state.submitted[set.id] = true;
+      state.analysisVisible = true;
+      showToast(`已提交：本组 ${groupScore(set)}/${questions.length}。`);
+      render();
+    }
+
+    function restartGroup() {
+      const set = currentTask();
+      (set.questions || []).forEach((question) => delete state.answers[question.id]);
+      delete state.drafts[set.id];
+      delete state.submitted[set.id];
+      state.analysisVisible = false;
+      state.audioProgress = 0;
+      stopSpeech();
+      showToast("当前题组已重开。");
+      render();
+    }
+
+    function resetRound() {
+      const ok = window.confirm("清空本轮全部答题记录？");
+      if (!ok) return;
+      stopSpeech();
+      state.activeSkill = "listening";
+      state.current = 0;
+      state.readingCurrent = 0;
+      state.translationCurrent = 0;
+      state.writingCurrent = 0;
+      state.answers = {};
+      state.drafts = {};
+      state.submitted = {};
+      state.transcriptVisible = false;
+      state.analysisVisible = false;
+      state.audioProgress = 0;
+      showToast("本轮记录已清空。");
+      render();
+    }
+
+    function weakMode() {
+      const objectiveSets = [
+        ...practiceSets.map((set, index) => ({ set, index, skill: "listening" })),
+        ...readingSets.map((set, index) => ({ set, index, skill: "reading" }))
+      ];
+      const wrongSet = objectiveSets.find((item) => state.submitted[item.set.id] && item.set.questions.some((question) => state.answers[question.id] !== question.answer));
+      if (wrongSet) {
+        state.activeSkill = wrongSet.skill;
+        state[skillMeta[wrongSet.skill].stateKey] = wrongSet.index;
+        state.transcriptVisible = true;
+        state.analysisVisible = true;
+        showToast("已进入第一组错题所在题组。");
+        render();
+        return;
+      }
+
+      const firstUnanswered = objectiveSets.find((item) => item.set.questions.some((question) => !state.answers[question.id]));
+      if (firstUnanswered) {
+        state.activeSkill = firstUnanswered.skill;
+        state[skillMeta[firstUnanswered.skill].stateKey] = firstUnanswered.index;
+        showToast("暂无已提交错题，已跳到第一组未完成题。");
+        render();
+        return;
+      }
+
+      const subjective = [...translationTasks, ...writingTasks].find((task) => !state.submitted[task.id]);
+      if (subjective) {
+        state.activeSkill = translationTasks.includes(subjective) ? "translation" : "writing";
+        state[skillMeta[state.activeSkill].stateKey] = skillMeta[state.activeSkill].sets.indexOf(subjective);
+        showToast("客观题暂无错题，已跳到未完成主观题。");
+        render();
+        return;
+      }
+
+      showToast("本轮没有错题。可以用 1.15x 重听，或重写一篇作文。");
+    }
+
+    function toggleTranscript() {
+      state.transcriptVisible = !state.transcriptVisible;
+      render();
+    }
+
+    function toggleAnalysis() {
+      state.analysisVisible = !state.analysisVisible;
+      render();
+    }
+
+    function jumpQuestion(number) {
+      const target = document.getElementById(`q-${number}`);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function showToast(message) {
+      refs.toast.textContent = message;
+      refs.toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => refs.toast.classList.remove("show"), 2400);
+    }
+
+    function exportProgressCode(showMessage = true) {
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        state: {
+          activeSkill: state.activeSkill,
+          current: state.current,
+          readingCurrent: state.readingCurrent,
+          translationCurrent: state.translationCurrent,
+          writingCurrent: state.writingCurrent,
+          answers: state.answers,
+          drafts: state.drafts,
+          submitted: state.submitted,
+          speed: state.speed
+        }
+      };
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      if (showMessage) showToast("进度码已生成。");
+      return code;
+    }
+
+    async function copyProgress() {
+      const code = exportProgressCode(false);
+      const field = document.getElementById("syncCode");
+      if (field) field.value = code;
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast("进度码已复制到剪贴板。");
+      } catch (error) {
+        showToast("浏览器未允许自动复制，可手动选中进度码复制。");
+      }
+    }
+
+    function importProgress() {
+      const field = document.getElementById("syncCode");
+      const code = (field ? field.value : window.prompt("粘贴进度码")) || "";
+      if (!code.trim()) return;
+      try {
+        const payload = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+        if (!payload.state) throw new Error("Missing state");
+        Object.assign(state, payload.state);
+        state.activeSkill = skillMeta[state.activeSkill] ? state.activeSkill : "listening";
+        showToast("进度码已导入。");
+        render();
+      } catch (error) {
+        showToast("进度码格式不正确，导入失败。");
+      }
+    }
+
+    function downloadDeployNote() {
+      const note = `# CET-4 Training Web 部署说明
+
+文件：D:\\cet4-listening-training\\index.html
+
+## 静态部署
+1. 新建 GitHub 仓库或 Netlify/Vercel 项目。
+2. 上传 index.html。
+3. 构建命令留空，发布目录使用项目根目录。
+4. 发布后用手机、平板、电脑打开同一个 URL 即可训练。
+
+## 进度同步
+- 默认进度保存在每台设备自己的浏览器 localStorage。
+- 页面“多设备”面板提供进度码，可导出后在另一台设备导入。
+- 真正的自动云同步需要接入数据库服务，例如 Supabase 或 Firebase。
+
+## 上传提醒
+把文件上传到第三方平台前，请确认目标平台、账号和是否公开访问。
+`;
+      const blob = new Blob([note], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "CET4-cloud-deploy.md";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      showToast("部署说明已生成。");
+    }
+
+    function stopSpeech() {
+      window.clearInterval(playbackTimer);
+      playbackTimer = null;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      speech = null;
+      refs.playStatus.textContent = "未播放";
+    }
+
+    function pauseSpeech() {
+      if (!("speechSynthesis" in window)) return;
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        window.clearInterval(playbackTimer);
+        refs.playStatus.textContent = "已暂停";
+      }
+    }
+
+    function playSpeech(fromProgress = false) {
+      if (!("speechSynthesis" in window)) {
+        showToast("当前浏览器不支持语音合成，仍可阅读原文和做题。");
+        return;
+      }
+
+      if (!fromProgress && window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        startProgressTimer();
+        refs.playStatus.textContent = "正在播放";
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const set = currentSet();
+      const fullText = buildSpeechText(set);
+      const words = fullText.split(/\s+/).filter(Boolean);
+      const progress = fromProgress ? Number(state.audioProgress || 0) : 0;
+      const startIndex = Math.min(words.length - 1, Math.floor((words.length * progress) / 1000));
+      const text = words.slice(startIndex).join(" ");
+
+      speech = new SpeechSynthesisUtterance(text);
+      speech.lang = "en-US";
+      speech.rate = Number(state.speed);
+      speech.pitch = 1;
+
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice = voices.find((voice) => /^en[-_]/i.test(voice.lang));
+      if (englishVoice) speech.voice = englishVoice;
+
+      speech.onend = () => {
+        window.clearInterval(playbackTimer);
+        playbackTimer = null;
+        state.audioProgress = 1000;
+        refs.playStatus.textContent = "播放结束";
+        updateAudioProgressLabels();
+        renderWave();
+        saveState();
+      };
+
+      speech.onerror = () => {
+        window.clearInterval(playbackTimer);
+        playbackTimer = null;
+        refs.playStatus.textContent = "播放中断";
+      };
+
+      playbackStartProgress = progress;
+      playbackTargetSeconds = Math.max(5, (estimateDuration(set) * (1 - progress / 1000)) / Number(state.speed));
+      playbackStartedAt = Date.now();
+      state.audioProgress = progress;
+      window.speechSynthesis.speak(speech);
+      startProgressTimer();
+      refs.playStatus.textContent = "正在播放";
+      renderWave();
+    }
+
+    function startProgressTimer() {
+      window.clearInterval(playbackTimer);
+      playbackTimer = window.setInterval(() => {
+        if (!("speechSynthesis" in window) || window.speechSynthesis.paused) return;
+        const elapsed = (Date.now() - playbackStartedAt) / 1000;
+        const remainSpan = 1000 - playbackStartProgress;
+        state.audioProgress = Math.min(1000, playbackStartProgress + (elapsed / playbackTargetSeconds) * remainSpan);
+        updateAudioProgressLabels();
+        if (state.audioProgress >= 1000) {
+          window.clearInterval(playbackTimer);
+          playbackTimer = null;
+        }
+      }, 250);
+    }
+
+    function changeSpeed(value) {
+      state.speed = Number(value);
+      showToast(`语速已切换到 ${value}x。`);
+      render();
+    }
+
+    function renderWave() {
+      if (waveRunning) return;
+      waveRunning = true;
+      drawWave();
+    }
+
+    function drawWave() {
+      const canvas = document.getElementById("miniWave");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const width = canvas.width;
+      const height = canvas.height;
+      const playing = "speechSynthesis" in window && window.speechSynthesis.speaking && !window.speechSynthesis.paused;
+      ctx.clearRect(0, 0, width, height);
+      ctx.strokeStyle = "rgba(23, 102, 93, 0.28)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(4, height * 0.7);
+      ctx.lineTo(width - 4, height * 0.7);
+      ctx.stroke();
+
+      const bars = 12;
+      const gap = 7;
+      const barWidth = 4;
+      const baseX = 18;
+      for (let i = 0; i < bars; i += 1) {
+        const t = (waveFrame / 8) + i * 0.6;
+        const activeLift = playing ? Math.sin(t) * 12 + 20 : Math.sin(t) * 4 + 10;
+        const barHeight = Math.max(8, activeLift + (i % 3) * 4);
+        const x = baseX + i * gap;
+        const y = height * 0.7 - barHeight / 2;
+        ctx.fillStyle = i % 4 === 0 ? "#bd8832" : "#17665d";
+        ctx.fillRect(x, y, barWidth, barHeight);
+      }
+      waveFrame += 1;
+      window.requestAnimationFrame(drawWave);
+    }
+
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-action]");
+      if (!button) return;
+      const action = button.dataset.action;
+
+      if (action === "select-set") selectSet(Number(button.dataset.index));
+      if (action === "select-skill") selectSkill(button.dataset.skill);
+      if (action === "select-task") selectTask(Number(button.dataset.index));
+      if (action === "play") playSpeech(false);
+      if (action === "pause") pauseSpeech();
+      if (action === "play-from-progress") playSpeech(true);
+      if (action === "speed") changeSpeed(button.dataset.speed);
+      if (action === "toggle-transcript") toggleTranscript();
+      if (action === "submit-group") submitGroup();
+      if (action === "restart-group") restartGroup();
+      if (action === "reset-round") resetRound();
+      if (action === "weak-mode") weakMode();
+      if (action === "toggle-analysis") toggleAnalysis();
+      if (action === "jump-question") jumpQuestion(button.dataset.question);
+      if (action === "copy-progress") copyProgress();
+      if (action === "import-progress") importProgress();
+      if (action === "download-deploy-note") downloadDeployNote();
+    });
+
+    document.addEventListener("change", (event) => {
+      if (event.target.matches('input[type="radio"]')) {
+        chooseAnswer(event.target.name, event.target.value);
+      }
+    });
+
+    document.addEventListener("input", (event) => {
+      if (event.target.matches("[data-draft-id]")) {
+        state.drafts[event.target.dataset.draftId] = event.target.value;
+        saveState();
+        renderLeftRail();
+        renderInsight();
+        refs.answeredCount.textContent = event.target.value.trim() ? `${event.target.value.trim().length} 字符` : "未作答";
+      }
+    });
+
+    refs.audioProgress.addEventListener("input", (event) => {
+      state.audioProgress = Number(event.target.value);
+      updateAudioProgressLabels();
+      saveState();
+    });
+
+    window.addEventListener("beforeunload", () => {
+      stopSpeech();
+      saveState();
+    });
+
+    render();
+  </script>
+</body>
+</html>
